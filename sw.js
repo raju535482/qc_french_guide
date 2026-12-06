@@ -1,5 +1,5 @@
 // French Grammar Guide — Service Worker for offline PWA transit practice
-const CACHE_NAME = 'french-grammar-guide-v35';
+const CACHE_NAME = 'french-grammar-guide-v38';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -49,6 +49,15 @@ const ASSETS_TO_CACHE = [
   './js/sections/32_culture_medias.js',
   './js/sections/33_habitation_quebec.js',
   './js/sections/34_pronoms_relatifs.js',
+  './js/sections/35_temps_avances_hypotheses.js',
+  './js/sections/36_discours_indirect_b2.js',
+  './js/sections/37_connecteurs_logiques_b2.js',
+  './js/sections/38_voix_passive_b2.js',
+  './js/sections/39_subjonctif_passe_b2.js',
+  './js/sections/40_pronoms_relatifs_composes_b2.js',
+  './js/sections/41_doubles_pronoms_b2.js',
+  './js/sections/42_participe_present_b2.js',
+  './js/sections/43_argumentation_tefaq_b2.js',
   './js/habitation_images_data.js',
   './assets/images/human_body_anatomy.png',
   './assets/images/logements_quebec.jpg',

@@ -4,6 +4,9 @@ const sections = window.sectionsData || [];
 // ── Theme & Style toggles ──────────────────────────────
     let _currentTheme = 'dark';
     const VALID_STYLES = [
+      'neo-brutalist', 'default', 'minimalist', 'glassmorphism', 'claymorphism', 'cyberpunk',
+      'nordic-frost', 'terracotta', 'emerald-forest', 'royal-lavender',
+      'sakura-blossom', 'midnight-ocean', 'golden-amber', 'slate-graphite',
       'default',
       'neo-brutalist',
       'minimalist',
@@ -2048,13 +2051,16 @@ const sections = window.sectionsData || [];
     function getSectionLevel(secId, idx) {
       if (idx <= 8) return 'A1';
       if (idx <= 18) return 'A2';
+      if (idx >= 35 || ['temps_avances_hypotheses', 'discours_indirect', 'connecteurs_logiques', 'voix_passive', 'subjonctif_passe', 'pronoms_relatifs_composes', 'doubles_pronoms', 'participe_present', 'argumentation_tefaq'].includes(secId)) {
+        return 'B2';
+      }
       return 'B1';
     }
 
     let _currentLevelFilter = 'all'; // 'all' | 'a1' | 'a2' | 'b1'
     try {
       const savedLevel = localStorage.getItem('guideLevelFilter');
-      if (['all', 'a1', 'a2', 'b1'].includes(savedLevel)) {
+      if (['all', 'a1', 'a2', 'b1', 'b2'].includes(savedLevel)) {
         _currentLevelFilter = savedLevel;
       }
     } catch (e) { }
@@ -3501,6 +3507,9 @@ const sections = window.sectionsData || [];
       }
       if (sid === 'pronoms_relatifs' && typeof window.renderRelativePronounsWidget === 'function') {
         window.renderRelativePronounsWidget();
+      }
+      if (sid === 'temps_avances_hypotheses' && typeof window.initAdvancedTensesWidget === 'function') {
+        window.initAdvancedTensesWidget();
       }
 
       // ── ARTICLES: definite ─────────────────────────────────
@@ -5374,16 +5383,37 @@ const sections = window.sectionsData || [];
       const rightEl = document.getElementById('sidebar-right');
       if (!leftEl || !rightEl) return;
 
+      const trSide = (txt) => {
+        if (!txt) return txt;
+        const map = {
+          'masc. sg.': 'side_masc_sg',
+          'fem. sg.': 'side_fem_sg',
+          'masc.': 'side_masc',
+          'fem.': 'side_fem',
+          'plural': 'side_plural',
+          'masc. pl.': 'side_masc_pl',
+          'fem. pl.': 'side_fem_pl',
+          'before vowel/h': 'side_before_vowel_h',
+          'before vowel': 'side_before_vowel'
+        };
+        const k = map[txt];
+        if (k) {
+          const res = t(k);
+          if (res && res !== k) return res;
+        }
+        return txt;
+      };
+
       // ── LEFT: Quick Rules & Tricky Exceptions (collapsible card) ──
       if (data && data.left) {
         const d = data.left;
         let cardBody = '';
         d.cards.forEach(card => {
           cardBody += `<div class="quick-rule-group">
-            <div class="quick-rule-heading">${card.heading}</div>`;
+            <div class="quick-rule-heading">${trSide(card.heading)}</div>`;
           if (card.items) {
             card.items.forEach(([fr, en]) => {
-              cardBody += `<div class="sidebar-rule"><span class="sidebar-fr">${fr}</span><span class="sidebar-en">${en}</span></div>`;
+              cardBody += `<div class="sidebar-rule"><span class="sidebar-fr">${trSide(fr)}</span><span class="sidebar-en">${trSide(en)}</span></div>`;
             });
           }
           if (card.pills) {
@@ -5401,7 +5431,7 @@ const sections = window.sectionsData || [];
           <button class="quick-rules-header" onclick="toggleLeftRailCollapse()" title="Toggle Quick Rules card" aria-label="Toggle Quick Rules & Tricky Exceptions">
             <div class="sidebar-card-title" style="color:${color};margin-bottom:0">
               <span class="ms ms-sm">bolt</span>
-              <span>Quick Rules & Exceptions</span>
+              <span>${t('quick_rules') || 'Quick Rules & Exceptions'}</span>
             </div>
             <span class="ms ms-sm collapse-icon" id="quick-rules-toggle-icon">${_leftRailCollapsed ? 'expand_more' : 'expand_less'}</span>
           </button>
@@ -5449,19 +5479,19 @@ const sections = window.sectionsData || [];
             <div class="ring-text">${pct}%</div>
           </div>
           <div>
-            <div class="progress-count-text"><strong>${completedCount}</strong> ${t('of')} ${total} modules completed</div>
+            <div class="progress-count-text"><strong>${completedCount}</strong> ${t('of')} ${total} ${t('modules_completed') || 'modules completed'}</div>
             <div class="streak-box">
               <span class="ms ms-sm ms-fill streak-flame">local_fire_department</span>
-              <span><strong>${streakDays} Day</strong> Practice Streak</span>
+              <span><strong>${streakDays} ${t('day_label') || 'Day'}</strong> ${t('practice_streak') || 'Practice Streak'}</span>
             </div>
           </div>
         </div>
 
         <div class="progress-stats-row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:0.75rem;color:var(--text-secondary);">Spaced Review:</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">${t('spaced_review') || 'Spaced Review:'}</span>
           <button class="vmodal-chip" style="padding:2px 8px;font-size:0.75rem;" onclick="openSRSModal()" title="Open review queue">
             <span class="ms ms-sm" style="color:var(--green)">replay</span>
-            <span><strong id="srs-sidebar-count">${dueSRS.length}</strong> items due</span>
+            <span><strong id="srs-sidebar-count">${dueSRS.length}</strong> ${t('items_due') || 'items due'}</span>
           </button>
         </div>
       </div>`;
@@ -5477,6 +5507,7 @@ const sections = window.sectionsData || [];
           <button class="curriculum-ltab ${_currentLevelFilter === 'a1' ? 'active' : ''}" id="curriculum-ltab-a1" onclick="setLevelFilter('a1')">A1</button>
           <button class="curriculum-ltab ${_currentLevelFilter === 'a2' ? 'active' : ''}" id="curriculum-ltab-a2" onclick="setLevelFilter('a2')">A2</button>
           <button class="curriculum-ltab ${_currentLevelFilter === 'b1' ? 'active' : ''}" id="curriculum-ltab-b1" onclick="setLevelFilter('b1')">B1</button>
+          <button class="curriculum-ltab ${_currentLevelFilter === 'b2' ? 'active' : ''}" id="curriculum-ltab-b2" onclick="setLevelFilter('b2')">B2</button>
         </div>
         <ul class="section-list">`;
 
@@ -5621,7 +5652,141 @@ const sections = window.sectionsData || [];
           }
         }
 
-        const area = document.getElementById('content-area');
+        const B2_QUIZZES = {
+      discours_indirect: [
+        { q: "Il a dit : « Je suis fatigué. » ➔ Il a dit qu'il ________ fatigué.", opts: ["était", "est", "sera", "soit"], ans: "était", exp: "Verbe introducteur au passé : Présent ➔ Imparfait." },
+        { q: "Elle a promis : « Je viendrai demain. » ➔ Elle a promis qu'elle ________ le lendemain.", opts: ["viendrait", "viendra", "venait", "est venue"], ans: "viendrait", exp: "Futur simple ➔ Conditionnel présent au discours indirect." },
+        { q: "Il a demandé : « Qu'est-ce que tu fais ? » ➔ Il a demandé ________ je faisais.", opts: ["ce que", "que", "ce qui", "quoi"], ans: "ce que", exp: "« Qu'est-ce que » devient « ce que » au discours indirect." },
+        { q: "Elle m'a dit : « Pars ! » ➔ Elle m'a dit ________ partir.", opts: ["de", "à", "que", "pour"], ans: "de", exp: "Impératif ➔ de + infinitif." }
+      ],
+      connecteurs_logiques: [
+        { q: "________ il fasse froid, je vais marcher au parc.", opts: ["Bien que", "Malgré", "Tandis que", "Parce que"], ans: "Bien que", exp: "« Bien que » est suivi du subjonctif (fasse)." },
+        { q: "________ la tempête de neige, le métro fonctionne bien.", opts: ["Malgré", "Bien que", "Quoique", "Puisque"], ans: "Malgré", exp: "« Malgré » est toujours suivi d'un nom (la tempête)." },
+        { q: "Je parle lentement ________ vous compreniez bien.", opts: ["afin que", "parce que", "donc", "car"], ans: "afin que", exp: "« Afin que » + subjonctif exprime le but avec deux sujets différents." },
+        { q: "________ tu es déjà ici, peux-tu m'aider ?", opts: ["Puisque", "Car", "Malgré", "Tandis que"], ans: "Puisque", exp: "« Puisque » introduit une cause évidente déjà connue." }
+      ],
+      voix_passive: [
+        { q: "La rue ________ déneigée par la ville ce matin.", opts: ["a été", "a", "est été", "serait"], ans: "a été", exp: "Passé composé passif : a été + participe passé accordé." },
+        { q: "À l'oral, pour « My bike was stolen », on dit : « ________ mon vélo. »", opts: ["On m'a volé", "J'ai été volé", "Je suis volé", "Il a été volé"], ans: "On m'a volé", exp: "Le français préfère « On + actif » pour éviter un passif lourd." },
+        { q: "Il ________ arrêter par la police sur l'autoroute 40.", opts: ["s'est fait", "a été fait", "s'est été", "a fait"], ans: "s'est fait", exp: "« Se faire + infinitif » exprime une action subie." },
+        { q: "Montréal est entourée ________ eau.", opts: ["d'", "par", "à", "en"], ans: "d'", exp: "Les verbes de description (entourer, couvrir) prennent souvent « de »." }
+      ],
+      subjonctif_passe: [
+        { q: "Je suis content qu'il ________ son examen hier.", opts: ["ait réussi", "a réussi", "réussisse", "réussira"], ans: "ait réussi", exp: "Action antérieure au verbe principal : Subjonctif passé (ait réussi)." },
+        { q: "Je ne pense pas qu'elle ________ demain.", opts: ["vienne", "vient", "viendra", "est venue"], ans: "vienne", exp: "« Ne pas penser que » exprime le doute ➔ Subjonctif." },
+        { q: "J'espère qu'il ________ beau ce week-end.", opts: ["fera", "fasse", "ferait", "soit"], ans: "fera", exp: "« Espérer que » à l'affirmatif prend l'indicatif !" },
+        { q: "Il est parti sans que personne l'________ vu.", opts: ["ait", "a", "est", "soit"], ans: "ait", exp: "« Sans que » déclenche toujours le subjonctif (ait vu)." }
+      ],
+      pronoms_relatifs_composes: [
+        { q: "La chaise sur ________ je m'assois est confortable.", opts: ["laquelle", "lequel", "qui", "où"], ans: "laquelle", exp: "« La chaise » (f. sg.) après préposition « sur » ➔ laquelle." },
+        { q: "C'est le projet ________ je pense depuis longtemps.", opts: ["auquel", "duquel", "lequel", "à qui"], ans: "auquel", exp: "Penser à + le projet (m. sg.) ➔ auquel." },
+        { q: "Le parc près ________ j'habite est très calme.", opts: ["duquel", "auquel", "dont", "lequel"], ans: "duquel", exp: "Préposition composée « près de » + le parc ➔ duquel." },
+        { q: "L'ami avec ________ je travaille est québécois.", opts: ["qui", "lequel", "auquel", "dont"], ans: "qui", exp: "Pour une personne après préposition, on préfère « qui »." }
+      ],
+      doubles_pronoms: [
+        { q: "La lettre ? Je ________ ai envoyée ce matin.", opts: ["la lui", "lui la", "le lui", "l'y"], ans: "la lui", exp: "« le/la/les » passe toujours avant « lui/leur »." },
+        { q: "Tu me donnes le livre ? Oui, je ________ donne.", opts: ["te le", "le te", "toi le", "te lui"], ans: "te le", exp: "« me/te/nous/vous » passe toujours avant « le/la/les »." },
+        { q: "Des pommes ? Elle m'en a ________ trois.", opts: ["donné", "données", "donnés", "donnée"], ans: "donné", exp: "Le participe passé ne s'accorde JAMAIS avec « en »." },
+        { q: "À l'impératif : « Give it to me! » ➔", opts: ["Donne-le-moi !", "Donne-moi-le !", "Me le donne !", "Donne-le-me !"], ans: "Donne-le-moi !", exp: "Impératif affirmatif : Verbe + COD (le) + COI (moi)." }
+      ],
+      participe_present: [
+        { q: "Les candidats ________ français seront priorisés.", opts: ["parlant", "parlants", "parlante", "parlé"], ans: "parlant", exp: "Le participe présent (-ant) est toujours invariable." },
+        { q: "C'est un travail très ________.", opts: ["fatigant", "fatiguant", "fatiguante", "fatigués"], ans: "fatigant", exp: "Adjectif verbal (sans 'u') : fatigant / fatigante." },
+        { q: "________ terminé son rapport, elle est rentrée.", opts: ["Ayant", "Étant", "Sachant", "Faisant"], ans: "Ayant", exp: "« Terminer » utilise l'auxiliaire avoir ➔ Ayant terminé." },
+        { q: "________ arrivée en avance, elle a pris un café.", opts: ["Étant", "Ayant", "Est", "A"], ans: "Étant", exp: "« Arriver » utilise être ➔ Étant arrivée." }
+      ],
+      argumentation_tefaq: [
+        { q: "________ de constater que le coût de la vie a augmenté.", opts: ["Force est", "Il faut", "À mon", "Certes"], ans: "Force est", exp: "« Force est de constater que... » est une expression B2 classique." },
+        { q: "________, le télétravail est pratique, mais il peut isoler.", opts: ["Certes", "Car", "Malgré", "Donc"], ans: "Certes", exp: "« Certes..., mais... » permet de concéder puis nuancer." },
+        { q: "Il ________ pas moins que cette mesure est efficace.", opts: ["n'en reste", "y reste", "en fait", "n'y a"], ans: "n'en reste", exp: "« Il n'en reste pas moins que... » = The fact remains that..." },
+        { q: "________, il s'agit de trouver un juste équilibre.", opts: ["En somme", "Bien que", "Puisque", "Alors que"], ans: "En somme", exp: "« En somme » / « En définitive » sert à conclure." }
+      ]
+    };
+    const _b2QuizState = {};
+    window.answerB2Quiz = function(sid, opt, btn) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return;
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      if (st.done) return;
+      st.done = true;
+      const q = qs[st.idx];
+      const box = document.getElementById('b2-quiz-box');
+      if (!box) return;
+      box.querySelectorAll('.b2-q-opt').forEach(b => {
+        b.disabled = true;
+        b.style.cursor = 'default';
+        if (b.textContent.trim() === q.ans) {
+          b.style.background = '#10B981';
+          b.style.color = '#fff';
+          b.style.borderColor = '#065F46';
+        }
+      });
+      const fb = document.getElementById('b2-q-fb');
+      if (opt === q.ans) {
+        st.score++;
+        if (fb) { fb.style.display = 'block'; fb.style.background = 'rgba(16,185,129,0.15)'; fb.style.border = '1.5px solid #10B981'; fb.innerHTML = `<strong>✓ ${t('b2_correct') || 'Correct!'}</strong> ${q.exp}`; }
+      } else {
+        btn.style.background = '#EF4444'; btn.style.color = '#fff'; btn.style.borderColor = '#991B1B';
+        if (fb) { fb.style.display = 'block'; fb.style.background = 'rgba(239,68,68,0.15)'; fb.style.border = '1.5px solid #EF4444'; fb.innerHTML = `<strong>✗ ${t('b2_incorrect') || 'Answer:'} ${q.ans}</strong> — ${q.exp}`; }
+      }
+      _b2QuizState[sid] = st;
+      const nxt = document.getElementById('b2-q-next');
+      if (nxt) nxt.style.display = 'inline-flex';
+    };
+    window.nextB2Quiz = function(sid) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return;
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      if (st.idx < qs.length - 1) { st.idx++; st.done = false; } else { st.idx = 0; st.score = 0; st.done = false; }
+      _b2QuizState[sid] = st;
+      const container = document.getElementById('b2-quiz-box');
+      if (container) container.outerHTML = renderB2Quiz(sid);
+    };
+    function renderB2Quiz(sid, accentColor) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return '';
+      const accent = accentColor || '#8B5CF6';
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      _b2QuizState[sid] = st;
+      const q = qs[st.idx];
+      return `<div id="b2-quiz-box" class="rule-card" style="padding:1.25rem 1.35rem;border:2px solid ${accent};border-top:6px solid ${accent};background:color-mix(in srgb, ${accent} 7%, var(--surface-2));box-shadow:4px 4px 0 var(--border);margin-top:1rem;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;padding-bottom:0.6rem;border-bottom:1.5px solid color-mix(in srgb, ${accent} 25%, var(--border));">
+          <strong style="display:flex;align-items:center;gap:0.45rem;color:${accent};"><span class="ms ms-sm" style="color:${accent};">quiz</span> ${t('b2_quiz_title') || 'B2 Practice Quiz'}</strong>
+          <span style="font-size:0.8rem;font-weight:800;padding:0.2rem 0.65rem;border-radius:999px;background:color-mix(in srgb, ${accent} 15%, var(--surface-1));color:${accent};border:1.5px solid ${accent};">${st.idx + 1} / ${qs.length} · ${t('b2_score') || 'Score'}: ${st.score}</span>
+        </div>
+        <div style="font-weight:700;font-size:1.02rem;margin-bottom:0.95rem;line-height:1.45;">${q.q}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          ${q.opts.map(o => `<button class="b2-q-opt" onclick="window.answerB2Quiz('${sid}','${o.replace(/'/g,"\\'")}',this)" style="padding:0.48rem 0.95rem;border-radius:8px;border:2px solid var(--border);background:var(--surface-1);color:var(--text-primary);font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--border);">${o}</button>`).join('')}
+        </div>
+        <div id="b2-q-fb" style="display:none;margin-top:0.85rem;padding:0.7rem 0.95rem;border-radius:8px;font-size:0.88rem;"></div>
+        <button id="b2-q-next" onclick="window.nextB2Quiz('${sid}')" style="display:none;margin-top:0.85rem;padding:0.5rem 1.05rem;border-radius:8px;border:2px solid var(--border);background:${accent};color:#fff;font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--border);">${st.idx < qs.length - 1 ? (t('b2_next_q') || 'Next Question ➔') : (t('b2_restart_q') || 'Restart Quiz ↻')}</button>
+      </div>`;
+    }
+
+    window.currentDifficultyMode = localStorage.getItem('fgg_diff_mode') || 'medium';
+    window.setDifficultyMode = function(mode) {
+      window.currentDifficultyMode = mode;
+      localStorage.setItem('fgg_diff_mode', mode);
+      render();
+    };
+    function renderDifficultyBar(s) {
+      const m = window.currentDifficultyMode || 'medium';
+      const desc = m === 'easy'
+        ? (t('diff_easy_desc') || 'Showing core foundational rules & essential examples for this topic.')
+        : m === 'hard'
+          ? (t('diff_hard_desc') || 'Showing full rules + B1–B2 spontaneous production & Quebec register challenge.')
+          : (t('diff_med_desc') || 'Showing complete balanced rules, tables, and interactive practice.');
+      return `<div class="diff-mode-bar" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.7rem 1rem;margin-bottom:1rem;background:var(--surface-2);border:2px solid var(--border);border-radius:var(--r-md,10px);box-shadow:3px 3px 0 var(--border);max-width:100%;box-sizing:border-box;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+          <button onclick="window.setDifficultyMode('easy')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='easy'?'#10B981':'var(--surface-1)'};color:${m==='easy'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='easy'?'#fff':'#10B981'};">eco</span><span>${t('diff_easy') || 'Easy'}</span></button>
+          <button onclick="window.setDifficultyMode('medium')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='medium'?'#F59E0B':'var(--surface-1)'};color:${m==='medium'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='medium'?'#fff':'#F59E0B'};">tune</span><span>${t('diff_medium') || 'Medium'}</span></button>
+          <button onclick="window.setDifficultyMode('hard')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='hard'?'#EF4444':'var(--surface-1)'};color:${m==='hard'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='hard'?'#fff':'#EF4444'};">local_fire_department</span><span>${t('diff_hard') || 'Hard'}</span></button>
+        </div>
+        <span style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;line-height:1.4;">${desc}</span>
+      </div>`;
+    }
+
+    const area = document.getElementById('content-area');
         const header = document.getElementById('section-header');
         if (!area) return;
 
@@ -5635,7 +5800,23 @@ const sections = window.sectionsData || [];
           // ── Phase 2: swap content while invisible ──
           const patternsHubHtml = (typeof window.renderGrammarPatternsHub === 'function')
             ? window.renderGrammarPatternsHub(s.id) : '';
-          area.innerHTML = patternsHubHtml + s.content.map((b, i) => renderBlock(b, i)).join('') + renderModuleCheckpoint(s);
+          const diffBarHtml = renderDifficultyBar(s);
+          const diffMode = window.currentDifficultyMode || 'medium';
+          const blocksToRender = diffMode === 'easy' && s.content.length > 2
+            ? s.content.slice(0, Math.max(2, Math.ceil(s.content.length / 2)))
+            : s.content;
+          const hardChallengeHtml = diffMode === 'hard'
+            ? `<div class="rule-card" style="padding:1.15rem 1.3rem;border-left:5px solid #EF4444;border-radius:var(--r-md,10px);background:color-mix(in srgb, #EF4444 8%, var(--surface-2));margin-top:1rem;box-sizing:border-box;">
+                <div class="rule-title" style="color:#EF4444;display:flex;align-items:center;gap:0.4rem;">
+                  <span class="ms ms-sm">local_fire_department</span>
+                  <span>${t('diff_hard_challenge_title') || 'Avancé (B1–B2) Challenge'}</span>
+                </div>
+                <p style="margin:0.4rem 0 0 0;font-size:0.92rem;line-height:1.5;">
+                  ${t('diff_hard_challenge_desc') || 'Combine this topic spontaneously with Quebec spoken register, negation, and complex clauses without looking at the English hints.'}
+                </p>
+              </div>`
+            : '';
+          area.innerHTML = diffBarHtml + patternsHubHtml + blocksToRender.map((b, i) => renderBlock(b, i)).join('') + renderB2Quiz(s.id, s.color) + hardChallengeHtml + renderModuleCheckpoint(s);
           initWidgets(s.id);
           initModuleCheckpoint(s);
 
@@ -5684,7 +5865,141 @@ const sections = window.sectionsData || [];
         console.error('render error:', err);
         // Fallback: show raw content without animation
         const s2 = sections[current];
-        const area = document.getElementById('content-area');
+        const B2_QUIZZES = {
+      discours_indirect: [
+        { q: "Il a dit : « Je suis fatigué. » ➔ Il a dit qu'il ________ fatigué.", opts: ["était", "est", "sera", "soit"], ans: "était", exp: "Verbe introducteur au passé : Présent ➔ Imparfait." },
+        { q: "Elle a promis : « Je viendrai demain. » ➔ Elle a promis qu'elle ________ le lendemain.", opts: ["viendrait", "viendra", "venait", "est venue"], ans: "viendrait", exp: "Futur simple ➔ Conditionnel présent au discours indirect." },
+        { q: "Il a demandé : « Qu'est-ce que tu fais ? » ➔ Il a demandé ________ je faisais.", opts: ["ce que", "que", "ce qui", "quoi"], ans: "ce que", exp: "« Qu'est-ce que » devient « ce que » au discours indirect." },
+        { q: "Elle m'a dit : « Pars ! » ➔ Elle m'a dit ________ partir.", opts: ["de", "à", "que", "pour"], ans: "de", exp: "Impératif ➔ de + infinitif." }
+      ],
+      connecteurs_logiques: [
+        { q: "________ il fasse froid, je vais marcher au parc.", opts: ["Bien que", "Malgré", "Tandis que", "Parce que"], ans: "Bien que", exp: "« Bien que » est suivi du subjonctif (fasse)." },
+        { q: "________ la tempête de neige, le métro fonctionne bien.", opts: ["Malgré", "Bien que", "Quoique", "Puisque"], ans: "Malgré", exp: "« Malgré » est toujours suivi d'un nom (la tempête)." },
+        { q: "Je parle lentement ________ vous compreniez bien.", opts: ["afin que", "parce que", "donc", "car"], ans: "afin que", exp: "« Afin que » + subjonctif exprime le but avec deux sujets différents." },
+        { q: "________ tu es déjà ici, peux-tu m'aider ?", opts: ["Puisque", "Car", "Malgré", "Tandis que"], ans: "Puisque", exp: "« Puisque » introduit une cause évidente déjà connue." }
+      ],
+      voix_passive: [
+        { q: "La rue ________ déneigée par la ville ce matin.", opts: ["a été", "a", "est été", "serait"], ans: "a été", exp: "Passé composé passif : a été + participe passé accordé." },
+        { q: "À l'oral, pour « My bike was stolen », on dit : « ________ mon vélo. »", opts: ["On m'a volé", "J'ai été volé", "Je suis volé", "Il a été volé"], ans: "On m'a volé", exp: "Le français préfère « On + actif » pour éviter un passif lourd." },
+        { q: "Il ________ arrêter par la police sur l'autoroute 40.", opts: ["s'est fait", "a été fait", "s'est été", "a fait"], ans: "s'est fait", exp: "« Se faire + infinitif » exprime une action subie." },
+        { q: "Montréal est entourée ________ eau.", opts: ["d'", "par", "à", "en"], ans: "d'", exp: "Les verbes de description (entourer, couvrir) prennent souvent « de »." }
+      ],
+      subjonctif_passe: [
+        { q: "Je suis content qu'il ________ son examen hier.", opts: ["ait réussi", "a réussi", "réussisse", "réussira"], ans: "ait réussi", exp: "Action antérieure au verbe principal : Subjonctif passé (ait réussi)." },
+        { q: "Je ne pense pas qu'elle ________ demain.", opts: ["vienne", "vient", "viendra", "est venue"], ans: "vienne", exp: "« Ne pas penser que » exprime le doute ➔ Subjonctif." },
+        { q: "J'espère qu'il ________ beau ce week-end.", opts: ["fera", "fasse", "ferait", "soit"], ans: "fera", exp: "« Espérer que » à l'affirmatif prend l'indicatif !" },
+        { q: "Il est parti sans que personne l'________ vu.", opts: ["ait", "a", "est", "soit"], ans: "ait", exp: "« Sans que » déclenche toujours le subjonctif (ait vu)." }
+      ],
+      pronoms_relatifs_composes: [
+        { q: "La chaise sur ________ je m'assois est confortable.", opts: ["laquelle", "lequel", "qui", "où"], ans: "laquelle", exp: "« La chaise » (f. sg.) après préposition « sur » ➔ laquelle." },
+        { q: "C'est le projet ________ je pense depuis longtemps.", opts: ["auquel", "duquel", "lequel", "à qui"], ans: "auquel", exp: "Penser à + le projet (m. sg.) ➔ auquel." },
+        { q: "Le parc près ________ j'habite est très calme.", opts: ["duquel", "auquel", "dont", "lequel"], ans: "duquel", exp: "Préposition composée « près de » + le parc ➔ duquel." },
+        { q: "L'ami avec ________ je travaille est québécois.", opts: ["qui", "lequel", "auquel", "dont"], ans: "qui", exp: "Pour une personne après préposition, on préfère « qui »." }
+      ],
+      doubles_pronoms: [
+        { q: "La lettre ? Je ________ ai envoyée ce matin.", opts: ["la lui", "lui la", "le lui", "l'y"], ans: "la lui", exp: "« le/la/les » passe toujours avant « lui/leur »." },
+        { q: "Tu me donnes le livre ? Oui, je ________ donne.", opts: ["te le", "le te", "toi le", "te lui"], ans: "te le", exp: "« me/te/nous/vous » passe toujours avant « le/la/les »." },
+        { q: "Des pommes ? Elle m'en a ________ trois.", opts: ["donné", "données", "donnés", "donnée"], ans: "donné", exp: "Le participe passé ne s'accorde JAMAIS avec « en »." },
+        { q: "À l'impératif : « Give it to me! » ➔", opts: ["Donne-le-moi !", "Donne-moi-le !", "Me le donne !", "Donne-le-me !"], ans: "Donne-le-moi !", exp: "Impératif affirmatif : Verbe + COD (le) + COI (moi)." }
+      ],
+      participe_present: [
+        { q: "Les candidats ________ français seront priorisés.", opts: ["parlant", "parlants", "parlante", "parlé"], ans: "parlant", exp: "Le participe présent (-ant) est toujours invariable." },
+        { q: "C'est un travail très ________.", opts: ["fatigant", "fatiguant", "fatiguante", "fatigués"], ans: "fatigant", exp: "Adjectif verbal (sans 'u') : fatigant / fatigante." },
+        { q: "________ terminé son rapport, elle est rentrée.", opts: ["Ayant", "Étant", "Sachant", "Faisant"], ans: "Ayant", exp: "« Terminer » utilise l'auxiliaire avoir ➔ Ayant terminé." },
+        { q: "________ arrivée en avance, elle a pris un café.", opts: ["Étant", "Ayant", "Est", "A"], ans: "Étant", exp: "« Arriver » utilise être ➔ Étant arrivée." }
+      ],
+      argumentation_tefaq: [
+        { q: "________ de constater que le coût de la vie a augmenté.", opts: ["Force est", "Il faut", "À mon", "Certes"], ans: "Force est", exp: "« Force est de constater que... » est une expression B2 classique." },
+        { q: "________, le télétravail est pratique, mais il peut isoler.", opts: ["Certes", "Car", "Malgré", "Donc"], ans: "Certes", exp: "« Certes..., mais... » permet de concéder puis nuancer." },
+        { q: "Il ________ pas moins que cette mesure est efficace.", opts: ["n'en reste", "y reste", "en fait", "n'y a"], ans: "n'en reste", exp: "« Il n'en reste pas moins que... » = The fact remains that..." },
+        { q: "________, il s'agit de trouver un juste équilibre.", opts: ["En somme", "Bien que", "Puisque", "Alors que"], ans: "En somme", exp: "« En somme » / « En définitive » sert à conclure." }
+      ]
+    };
+    const _b2QuizState = {};
+    window.answerB2Quiz = function(sid, opt, btn) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return;
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      if (st.done) return;
+      st.done = true;
+      const q = qs[st.idx];
+      const box = document.getElementById('b2-quiz-box');
+      if (!box) return;
+      box.querySelectorAll('.b2-q-opt').forEach(b => {
+        b.disabled = true;
+        b.style.cursor = 'default';
+        if (b.textContent.trim() === q.ans) {
+          b.style.background = '#10B981';
+          b.style.color = '#fff';
+          b.style.borderColor = '#065F46';
+        }
+      });
+      const fb = document.getElementById('b2-q-fb');
+      if (opt === q.ans) {
+        st.score++;
+        if (fb) { fb.style.display = 'block'; fb.style.background = 'rgba(16,185,129,0.15)'; fb.style.border = '1.5px solid #10B981'; fb.innerHTML = `<strong>✓ ${t('b2_correct') || 'Correct!'}</strong> ${q.exp}`; }
+      } else {
+        btn.style.background = '#EF4444'; btn.style.color = '#fff'; btn.style.borderColor = '#991B1B';
+        if (fb) { fb.style.display = 'block'; fb.style.background = 'rgba(239,68,68,0.15)'; fb.style.border = '1.5px solid #EF4444'; fb.innerHTML = `<strong>✗ ${t('b2_incorrect') || 'Answer:'} ${q.ans}</strong> — ${q.exp}`; }
+      }
+      _b2QuizState[sid] = st;
+      const nxt = document.getElementById('b2-q-next');
+      if (nxt) nxt.style.display = 'inline-flex';
+    };
+    window.nextB2Quiz = function(sid) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return;
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      if (st.idx < qs.length - 1) { st.idx++; st.done = false; } else { st.idx = 0; st.score = 0; st.done = false; }
+      _b2QuizState[sid] = st;
+      const container = document.getElementById('b2-quiz-box');
+      if (container) container.outerHTML = renderB2Quiz(sid);
+    };
+    function renderB2Quiz(sid, accentColor) {
+      const qs = B2_QUIZZES[sid];
+      if (!qs) return '';
+      const accent = accentColor || '#8B5CF6';
+      const st = _b2QuizState[sid] || { idx: 0, score: 0, done: false };
+      _b2QuizState[sid] = st;
+      const q = qs[st.idx];
+      return `<div id="b2-quiz-box" class="rule-card" style="padding:1.25rem 1.35rem;border:2px solid ${accent};border-top:6px solid ${accent};background:color-mix(in srgb, ${accent} 7%, var(--surface-2));box-shadow:4px 4px 0 var(--border);margin-top:1rem;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;padding-bottom:0.6rem;border-bottom:1.5px solid color-mix(in srgb, ${accent} 25%, var(--border));">
+          <strong style="display:flex;align-items:center;gap:0.45rem;color:${accent};"><span class="ms ms-sm" style="color:${accent};">quiz</span> ${t('b2_quiz_title') || 'B2 Practice Quiz'}</strong>
+          <span style="font-size:0.8rem;font-weight:800;padding:0.2rem 0.65rem;border-radius:999px;background:color-mix(in srgb, ${accent} 15%, var(--surface-1));color:${accent};border:1.5px solid ${accent};">${st.idx + 1} / ${qs.length} · ${t('b2_score') || 'Score'}: ${st.score}</span>
+        </div>
+        <div style="font-weight:700;font-size:1.02rem;margin-bottom:0.95rem;line-height:1.45;">${q.q}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          ${q.opts.map(o => `<button class="b2-q-opt" onclick="window.answerB2Quiz('${sid}','${o.replace(/'/g,"\\'")}',this)" style="padding:0.48rem 0.95rem;border-radius:8px;border:2px solid var(--border);background:var(--surface-1);color:var(--text-primary);font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--border);">${o}</button>`).join('')}
+        </div>
+        <div id="b2-q-fb" style="display:none;margin-top:0.85rem;padding:0.7rem 0.95rem;border-radius:8px;font-size:0.88rem;"></div>
+        <button id="b2-q-next" onclick="window.nextB2Quiz('${sid}')" style="display:none;margin-top:0.85rem;padding:0.5rem 1.05rem;border-radius:8px;border:2px solid var(--border);background:${accent};color:#fff;font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--border);">${st.idx < qs.length - 1 ? (t('b2_next_q') || 'Next Question ➔') : (t('b2_restart_q') || 'Restart Quiz ↻')}</button>
+      </div>`;
+    }
+
+    window.currentDifficultyMode = localStorage.getItem('fgg_diff_mode') || 'medium';
+    window.setDifficultyMode = function(mode) {
+      window.currentDifficultyMode = mode;
+      localStorage.setItem('fgg_diff_mode', mode);
+      render();
+    };
+    function renderDifficultyBar(s) {
+      const m = window.currentDifficultyMode || 'medium';
+      const desc = m === 'easy'
+        ? (t('diff_easy_desc') || 'Showing core foundational rules & essential examples for this topic.')
+        : m === 'hard'
+          ? (t('diff_hard_desc') || 'Showing full rules + B1–B2 spontaneous production & Quebec register challenge.')
+          : (t('diff_med_desc') || 'Showing complete balanced rules, tables, and interactive practice.');
+      return `<div class="diff-mode-bar" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.7rem 1rem;margin-bottom:1rem;background:var(--surface-2);border:2px solid var(--border);border-radius:var(--r-md,10px);box-shadow:3px 3px 0 var(--border);max-width:100%;box-sizing:border-box;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+          <button onclick="window.setDifficultyMode('easy')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='easy'?'#10B981':'var(--surface-1)'};color:${m==='easy'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='easy'?'#fff':'#10B981'};">eco</span><span>${t('diff_easy') || 'Easy'}</span></button>
+          <button onclick="window.setDifficultyMode('medium')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='medium'?'#F59E0B':'var(--surface-1)'};color:${m==='medium'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='medium'?'#fff':'#F59E0B'};">tune</span><span>${t('diff_medium') || 'Medium'}</span></button>
+          <button onclick="window.setDifficultyMode('hard')" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.35rem 0.75rem;border-radius:6px;border:2px solid var(--border);font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;background:${m==='hard'?'#EF4444':'var(--surface-1)'};color:${m==='hard'?'#fff':'var(--text-primary)'};"><span class="ms ms-sm" style="color:${m==='hard'?'#fff':'#EF4444'};">local_fire_department</span><span>${t('diff_hard') || 'Hard'}</span></button>
+        </div>
+        <span style="font-size:0.8rem;color:var(--text-secondary);font-weight:600;line-height:1.4;">${desc}</span>
+      </div>`;
+    }
+
+    const area = document.getElementById('content-area');
         if (area && s2) {
           area.style.opacity = '1';
           area.style.transform = 'none';

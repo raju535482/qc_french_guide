@@ -9879,3 +9879,255 @@ select:focus-visible,
 
 
 
+
+/* ════════════════════════════════════════════════════════════════
+   NEW CURATED COLOR THEMES (Nordic Frost, Terracotta, Emerald, Lavender)
+   ════════════════════════════════════════════════════════════════ */
+
+/* 1. Nordic Frost */
+[data-style="nordic-frost"] {
+  --bg: #F0F9FF;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #E0F2FE;
+  --surface2: #E0F2FE;
+  --text: #0F172A;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --primary: #0284C7;
+  --accent: #0EA5E9;
+  --border: #BAE6FD;
+}
+[data-style="nordic-frost"][data-theme="dark"] {
+  --bg: #081221;
+  --surface: #0F1E33;
+  --surface-1: #0F1E33;
+  --surface-2: #162B47;
+  --surface2: #162B47;
+  --text: #F0F9FF;
+  --text-primary: #F0F9FF;
+  --text-secondary: #94A3B8;
+  --text-muted: #94A3B8;
+  --primary: #38BDF8;
+  --accent: #0EA5E9;
+  --border: #1E3A5F;
+}
+
+/* 2. Sunset Terracotta */
+[data-style="terracotta"] {
+  --bg: #FFF7ED;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #FFEDD5;
+  --surface2: #FFEDD5;
+  --text: #27150C;
+  --text-primary: #27150C;
+  --text-secondary: #7C2D12;
+  --text-muted: #9A3412;
+  --primary: #EA580C;
+  --accent: #D97706;
+  --border: #FED7AA;
+}
+[data-style="terracotta"][data-theme="dark"] {
+  --bg: #1B0F0A;
+  --surface: #2A1810;
+  --surface-1: #2A1810;
+  --surface-2: #3B2217;
+  --surface2: #3B2217;
+  --text: #FFF7ED;
+  --text-primary: #FFF7ED;
+  --text-secondary: #FDBA74;
+  --text-muted: #FB923C;
+  --primary: #FB923C;
+  --accent: #F59E0B;
+  --border: #5C3320;
+}
+
+/* 3. Emerald Forest */
+[data-style="emerald-forest"] {
+  --bg: #ECFDF5;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #D1FAE5;
+  --surface2: #D1FAE5;
+  --text: #06281E;
+  --text-primary: #06281E;
+  --text-secondary: #065F46;
+  --text-muted: #047857;
+  --primary: #059669;
+  --accent: #10B981;
+  --border: #A7F3D0;
+}
+[data-style="emerald-forest"][data-theme="dark"] {
+  --bg: #051B14;
+  --surface: #0A2B20;
+  --surface-1: #0A2B20;
+  --surface-2: #113D2E;
+  --surface2: #113D2E;
+  --text: #ECFDF5;
+  --text-primary: #ECFDF5;
+  --text-secondary: #6EE7B7;
+  --text-muted: #34D399;
+  --primary: #34D399;
+  --accent: #10B981;
+  --border: #195944;
+}
+
+/* 4. Royal Lavender */
+[data-style="royal-lavender"] {
+  --bg: #F5F3FF;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #EDE9FE;
+  --surface2: #EDE9FE;
+  --text: #1E1B4B;
+  --text-primary: #1E1B4B;
+  --text-secondary: #5B21B6;
+  --text-muted: #6D28D9;
+  --primary: #7C3AED;
+  --accent: #6366F1;
+  --border: #DDD6FE;
+}
+[data-style="royal-lavender"][data-theme="dark"] {
+  --bg: #110C22;
+  --surface: #1B1435;
+  --surface-1: #1B1435;
+  --surface-2: #281E4D;
+  --surface2: #281E4D;
+  --text: #F5F3FF;
+  --text-primary: #F5F3FF;
+  --text-secondary: #C4B5FD;
+  --text-muted: #A78BFA;
+  --primary: #A78BFA;
+  --accent: #818CF8;
+  --border: #3B2D6E;
+}
+
+/* 5. Sakura Blossom */
+[data-style="sakura-blossom"] {
+  --bg: #FDF2F8;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #FCE7F3;
+  --surface2: #FCE7F3;
+  --text: #3B0724;
+  --text-primary: #3B0724;
+  --text-secondary: #831843;
+  --text-muted: #9D174D;
+  --primary: #DB2777;
+  --accent: #EC4899;
+  --border: #FBCFE8;
+  --border-subtle: #FBCFE8;
+}
+[data-style="sakura-blossom"][data-theme="dark"] {
+  --bg: #1F0814;
+  --surface: #2F0D1F;
+  --surface-1: #2F0D1F;
+  --surface-2: #42132C;
+  --surface2: #42132C;
+  --text: #FDF2F8;
+  --text-primary: #FDF2F8;
+  --text-secondary: #F9A8D4;
+  --text-muted: #F472B6;
+  --primary: #F472B6;
+  --accent: #EC4899;
+  --border: #6B1D47;
+  --border-subtle: #501635;
+}
+
+/* 6. Midnight Ocean */
+[data-style="midnight-ocean"] {
+  --bg: #ECFEFF;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #CFFAFE;
+  --surface2: #CFFAFE;
+  --text: #083344;
+  --text-primary: #083344;
+  --text-secondary: #155E75;
+  --text-muted: #0E7490;
+  --primary: #0891B2;
+  --accent: #06B6D4;
+  --border: #A5F3FC;
+  --border-subtle: #A5F3FC;
+}
+[data-style="midnight-ocean"][data-theme="dark"] {
+  --bg: #04151F;
+  --surface: #092434;
+  --surface-1: #092434;
+  --surface-2: #0F354C;
+  --surface2: #0F354C;
+  --text: #ECFEFF;
+  --text-primary: #ECFEFF;
+  --text-secondary: #67E8F9;
+  --text-muted: #22D3EE;
+  --primary: #22D3EE;
+  --accent: #06B6D4;
+  --border: #164E63;
+  --border-subtle: #113C4D;
+}
+
+/* 7. Golden Amber */
+[data-style="golden-amber"] {
+  --bg: #FFFBEB;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #FEF3C7;
+  --surface2: #FEF3C7;
+  --text: #271A04;
+  --text-primary: #271A04;
+  --text-secondary: #78350F;
+  --text-muted: #92400E;
+  --primary: #B45309;
+  --accent: #D97706;
+  --border: #FDE68A;
+  --border-subtle: #FDE68A;
+}
+[data-style="golden-amber"][data-theme="dark"] {
+  --bg: #1A1204;
+  --surface: #291D07;
+  --surface-1: #291D07;
+  --surface-2: #3D2B0B;
+  --surface2: #3D2B0B;
+  --text: #FFFBEB;
+  --text-primary: #FFFBEB;
+  --text-secondary: #FCD34D;
+  --text-muted: #FBBF24;
+  --primary: #FBBF24;
+  --accent: #F59E0B;
+  --border: #5C4010;
+  --border-subtle: #47310C;
+}
+
+/* 8. Slate Graphite */
+[data-style="slate-graphite"] {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface2: #F1F5F9;
+  --text: #0F172A;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --primary: #4F46E5;
+  --accent: #6366F1;
+  --border: #CBD5E1;
+  --border-subtle: #E2E8F0;
+}
+[data-style="slate-graphite"][data-theme="dark"] {
+  --bg: #0B0F19;
+  --surface: #131B2E;
+  --surface-1: #131B2E;
+  --surface-2: #1E293B;
+  --surface2: #1E293B;
+  --text: #F8FAFC;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --primary: #818CF8;
+  --accent: #6366F1;
+  --border: #334155;
+  --border-subtle: #1E293B;
+}

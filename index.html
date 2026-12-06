@@ -78,6 +78,14 @@
           </label>
           <select class="style-select" id="style-select" onchange="changeStyleTheme(this.value)" title="Choose Visual Design Style" aria-label="Visual design style theme">
             <option value="neo-brutalist" selected>Neo-Brutalist</option>
+            <option value="nordic-frost">Nordic Frost</option>
+            <option value="terracotta">Sunset Terracotta</option>
+            <option value="emerald-forest">Emerald Forest</option>
+            <option value="royal-lavender">Royal Lavender</option>
+            <option value="sakura-blossom">Sakura Blossom</option>
+            <option value="midnight-ocean">Midnight Ocean</option>
+            <option value="golden-amber">Golden Amber</option>
+            <option value="slate-graphite">Slate Graphite</option>
             <option value="default">Modern</option>
             <option value="minimalist">Minimalist</option>
             <option value="glassmorphism">Glassmorphism</option>
@@ -198,25 +206,30 @@
   <nav id="nav-bar" aria-label="Sections navigation">
     <div class="level-mode-container" id="level-mode-container">
       <div class="level-mode-segmented" role="tablist" aria-label="CEFR Proficiency Level Filter">
-        <button class="level-mode-btn active" id="level-mode-all" role="tab" aria-selected="true" onclick="setLevelFilter('all')" data-i18n="level_all">
+        <button class="level-mode-btn active" id="level-mode-all" role="tab" aria-selected="true" onclick="setLevelFilter('all')">
           <span class="ms ms-sm">layers</span>
-          <span>All Levels</span>
+          <span data-i18n="level_all">All Levels</span>
           <span class="level-mode-count" id="level-count-all">30</span>
         </button>
-        <button class="level-mode-btn" id="level-mode-a1" role="tab" aria-selected="false" onclick="setLevelFilter('a1')" data-i18n="level_a1">
+        <button class="level-mode-btn" id="level-mode-a1" role="tab" aria-selected="false" onclick="setLevelFilter('a1')">
           <span class="level-badge-chip chip-a1">A1</span>
-          <span>Beginner</span>
+          <span data-i18n="level_a1">Beginner</span>
           <span class="level-mode-count" id="level-count-a1">9</span>
         </button>
-        <button class="level-mode-btn" id="level-mode-a2" role="tab" aria-selected="false" onclick="setLevelFilter('a2')" data-i18n="level_a2">
+        <button class="level-mode-btn" id="level-mode-a2" role="tab" aria-selected="false" onclick="setLevelFilter('a2')">
           <span class="level-badge-chip chip-a2">A2</span>
-          <span>Elementary</span>
+          <span data-i18n="level_a2">Elementary</span>
           <span class="level-mode-count" id="level-count-a2">10</span>
         </button>
-        <button class="level-mode-btn" id="level-mode-b1" role="tab" aria-selected="false" onclick="setLevelFilter('b1')" data-i18n="level_b1">
+        <button class="level-mode-btn" id="level-mode-b1" role="tab" aria-selected="false" onclick="setLevelFilter('b1')">
           <span class="level-badge-chip chip-b1">B1</span>
-          <span>Intermediate</span>
+          <span data-i18n="level_b1">Intermediate</span>
           <span class="level-mode-count" id="level-count-b1">11</span>
+        </button>
+        <button class="level-mode-btn" id="level-mode-b2" role="tab" aria-selected="false" onclick="setLevelFilter('b2')">
+          <span class="level-badge-chip chip-b2" style="background:#8B5CF620;color:#7C3AED;">B2</span>
+          <span data-i18n="level_b2">Upper-Intermediate</span>
+          <span class="level-mode-count" id="level-count-b2">4</span>
         </button>
       </div>
     </div>
@@ -528,6 +541,15 @@
   <script src="js/sections/32_culture_medias.js"></script>
   <script src="js/sections/33_habitation_quebec.js"></script>
   <script src="js/sections/34_pronoms_relatifs.js"></script>
+  <script src="js/sections/35_temps_avances_hypotheses.js"></script>
+  <script src="js/sections/36_discours_indirect_b2.js"></script>
+  <script src="js/sections/37_connecteurs_logiques_b2.js"></script>
+  <script src="js/sections/38_voix_passive_b2.js"></script>
+  <script src="js/sections/39_subjonctif_passe_b2.js"></script>
+  <script src="js/sections/40_pronoms_relatifs_composes_b2.js"></script>
+  <script src="js/sections/41_doubles_pronoms_b2.js"></script>
+  <script src="js/sections/42_participe_present_b2.js"></script>
+  <script src="js/sections/43_argumentation_tefaq_b2.js"></script>
   <script src="data/verbs_db.js"></script>
   <script src="js/conjugator.js"></script>
   <script src="js/translations.js"></script>

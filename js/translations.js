@@ -3203,3 +3203,1257 @@
       }
     });
 
+
+
+    // Register section translations for Section 35: Temps Avancés & Hypothèses (temps_avances_hypotheses)
+    registerSectionTranslations('temps_avances_hypotheses', {
+      en: {
+        title: "Advanced Tenses & Hypotheticals",
+        subtitle: "Pluperfect, Past Conditional & Si-Clauses (B1/B2)",
+        '0_english': "Interactive B1/B2 module: Visual formula cards, Présent vs. Passé hypothesis transformer, and Conjugation Cloze & Tense Matcher practice.",
+        '1_english': "Quick-reference summary table for auxiliaries, past participles, and Si-clause tense combinations."
+      },
+      fa: {
+        title: "زمان‌های پیشرفته و جملات شرطی",
+        subtitle: "ماضی بعید (Plus-que-parfait)، شرطی گذشته و ساختارهای با «Si»",
+        '0_english': "ماژول تعاملی سطح B1/B2: کارت‌های فرمول بصری، مقایسه حال و گذشته، و آزمون تمرین صرف فعل.",
+        '1_english': "جدول خلاصه سریع افعال کمکی، اسم مفعول و ترکیب زمان‌ها در جملات شرطی."
+      },
+      gu: {
+        title: "અદ્યતન કાળ અને શરતી વાક્યો",
+        subtitle: "Plus-que-parfait, Conditionnel Passé અને « Si » સાથેની શરતો",
+        '0_english': "ઇન્ટરેક્ટિવ B1/B2 મોડ્યુલ: વિઝ્યુઅલ ફોર્મ્યુલા કાર્ડ્સ, વર્તમાન વિ. ભૂતકાળ તુલના અને ક્વિઝ પ્રેક્ટિસ.",
+        '1_english': "સહાયક ક્રિયાપદો અને શરતી વાક્યોના કાળના સંયોજન માટેનું સારાંશ કોષ્ટક."
+      },
+      hi: {
+        title: "उन्नत काल और काल्पनिक वाक्य",
+        subtitle: "Plus-que-parfait, Conditionnel Passé और « Si » वाले वाक्य",
+        '0_english': "इंटरैक्टिव B1/B2 मॉड्यूल: विजुअल फॉर्मूला कार्ड, वर्तमान बनाम भूतकाल तुलना और अभ्यास क्विज।",
+        '1_english': "सहायक क्रियाओं और शर्तीय वाक्यों के काल संयोजन के लिए त्वरित संदर्भ तालिका।"
+      },
+      ta: {
+        title: "மேம்பட்ட காலங்கள் மற்றும் நிபந்தனை வாக்கியங்கள்",
+        subtitle: "Plus-que-parfait, Conditionnel Passé மற்றும் « Si » அமைப்புகள்",
+        '0_english': "ஊடாடும் B1/B2 தொகுதி: காட்சி சூத்திர அட்டைகள், நிகழ்காலம் மற்றும் இறந்தகால ஒப்பீடு மற்றும் பயிற்சி வினாடி வினா.",
+        '1_english': "துணை வினைச்சொற்கள் மற்றும் நிபந்தனை வாக்கியங்களுக்கான விரைவு சுருக்க அட்டவணை."
+      },
+      ko: {
+        title: "고급 시제 및 가정법",
+        subtitle: "대과거(Plus-que-parfait), 과거 조건법 및 « Si » 가정문",
+        '0_english': "B1/B2 인터랙티브 모듈: 시각적 공식 카드, 현재 vs. 과거 가정 비교기 및 빈칸 채우기/시제 매칭 퀴즈.",
+        '1_english': "조동사, 과거분사 및 Si 절 시제 조합을 위한 핵심 요약표."
+      },
+      zh: {
+        title: "高阶时态与虚拟条件句",
+        subtitle: "愈过去时 (Plus-que-parfait)、过去条件式与 « Si » 条件句",
+        '0_english': "B1/B2 互动学习模块：可视化公式卡片、现在与过去条件句对比转换器，以及动词填空与时态匹配测验。",
+        '1_english': "助动词、过去分词及 Si 条件句时态搭配速查总表。"
+      }
+    });
+
+    // Register section names & subtitles for Sections 00-26
+    registerSectionTranslations('articles', {
+          "en": {
+                "title": "Articles",
+                "subtitle": "Definite, Indefinite & Partitive"
+          },
+          "fa": {
+                "title": "حروف تعریف",
+                "subtitle": "معرفه، نکره و تبعیضی"
+          },
+          "gu": {
+                "title": "આર્ટિકલ્સ (Articles)",
+                "subtitle": "નિશ્ચિત, અનિશ્ચિત અને ભાગવાચક"
+          },
+          "hi": {
+                "title": "आर्टिकल्स (Articles)",
+                "subtitle": "निश्चित, अनिश्चित और भागवाचक"
+          },
+          "ta": {
+                "title": "உறுப்புச் சொற்கள் (Articles)",
+                "subtitle": "நிச்சய, நிச்சயமற்ற மற்றும் பகுதி"
+          },
+          "ko": {
+                "title": "관사 (Articles)",
+                "subtitle": "정관사, 부정관사 및 부분관사"
+          },
+          "zh": {
+                "title": "冠词 (Articles)",
+                "subtitle": "定冠词、不定冠词与部分冠词"
+          }
+    });
+    registerSectionTranslations('pronouns', {
+          "en": {
+                "title": "Subject Pronouns",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "fa": {
+                "title": "ضمایر فاعلی",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "gu": {
+                "title": "કર્તા સર્વનામ",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "hi": {
+                "title": "कर्ता सर्वनाम",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "ta": {
+                "title": "எழுவாய் பிரதிப்பெயர்கள்",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "ko": {
+                "title": "주격 인칭대명사",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          },
+          "zh": {
+                "title": "主语人称代词",
+                "subtitle": "Je, Tu, Il, Elle, On…"
+          }
+    });
+    registerSectionTranslations('sentences', {
+          "en": {
+                "title": "Sentence Structure",
+                "subtitle": "Word Order, Negation & Questions"
+          },
+          "fa": {
+                "title": "ساختار جمله",
+                "subtitle": "ترتیب کلمات، منفی‌سازی و پرسشی"
+          },
+          "gu": {
+                "title": "વાક્ય રચના",
+                "subtitle": "શબ્દ ક્રમ, નકાર અને પ્રશ્નો"
+          },
+          "hi": {
+                "title": "वाक्य संरचना",
+                "subtitle": "शब्द क्रम, नकारात्मक और प्रश्न"
+          },
+          "ta": {
+                "title": "வாக்கிய அமைப்பு",
+                "subtitle": "சொல் வரிசை, எதிர்மறை மற்றும் கேள்விகள்"
+          },
+          "ko": {
+                "title": "문장 구조",
+                "subtitle": "어순, 부정문 및 의문문"
+          },
+          "zh": {
+                "title": "句子结构",
+                "subtitle": "语序、否定句与疑问句"
+          }
+    });
+    registerSectionTranslations('adjectives', {
+          "en": {
+                "title": "Adjectives",
+                "subtitle": "Agreement, Placement & Comparison"
+          },
+          "fa": {
+                "title": "صفت‌ها",
+                "subtitle": "مطابقت، جایگاه و مقایسه"
+          },
+          "gu": {
+                "title": "વિશેષણો",
+                "subtitle": "સંમતિ, સ્થાન અને તુલના"
+          },
+          "hi": {
+                "title": "विशेषण",
+                "subtitle": "सहमति, स्थान और तुलना"
+          },
+          "ta": {
+                "title": "பெயரடைகள்",
+                "subtitle": "இசைவு, இடம் மற்றும் ஒப்பீடு"
+          },
+          "ko": {
+                "title": "형용사",
+                "subtitle": "성수 일치, 위치 및 비교급"
+          },
+          "zh": {
+                "title": "形容词",
+                "subtitle": "性数配合、位置与比较级"
+          }
+    });
+    registerSectionTranslations('prepositions', {
+          "en": {
+                "title": "Prepositions",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "fa": {
+                "title": "حروف اضافه",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "gu": {
+                "title": "નામયોગી અવ્યય (Prepositions)",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "hi": {
+                "title": "पूर्वसर्ग (Prepositions)",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "ta": {
+                "title": "முன்னிடைச்சொற்கள்",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "ko": {
+                "title": "전치사",
+                "subtitle": "À, De, En, Dans, Chez…"
+          },
+          "zh": {
+                "title": "介词",
+                "subtitle": "À, De, En, Dans, Chez…"
+          }
+    });
+    registerSectionTranslations('possessives', {
+          "en": {
+                "title": "Possessives & Demonstratives",
+                "subtitle": "Mon/Ma/Mes & Ce/Cette/Ces"
+          },
+          "fa": {
+                "title": "صفات ملکی و اشاره",
+                "subtitle": "Mon/Ma/Mes و Ce/Cette/Ces"
+          },
+          "gu": {
+                "title": "સંબંધવાચક અને દર્શક વિશેષણો",
+                "subtitle": "Mon/Ma/Mes અને Ce/Cette/Ces"
+          },
+          "hi": {
+                "title": "संबंधवाचक और संकेतवाचक",
+                "subtitle": "Mon/Ma/Mes और Ce/Cette/Ces"
+          },
+          "ta": {
+                "title": "உடைமை மற்றும் சுட்டுப் பெயர்கள்",
+                "subtitle": "Mon/Ma/Mes & Ce/Cette/Ces"
+          },
+          "ko": {
+                "title": "소유형용사 및 지시형용사",
+                "subtitle": "Mon/Ma/Mes & Ce/Cette/Ces"
+          },
+          "zh": {
+                "title": "主有形容词与指示形容词",
+                "subtitle": "Mon/Ma/Mes 与 Ce/Cette/Ces"
+          }
+    });
+    registerSectionTranslations('numbers', {
+          "en": {
+                "title": "Numbers, Time & Dates",
+                "subtitle": "Counting, Clock & Calendar"
+          },
+          "fa": {
+                "title": "اعداد، ساعت و تاریخ",
+                "subtitle": "شمارش، ساعت و تقویم"
+          },
+          "gu": {
+                "title": "સંખ્યા, સમય અને તારીખ",
+                "subtitle": "ગણતરી, ઘડિયાળ અને કેલેન્ડર"
+          },
+          "hi": {
+                "title": "संख्या, समय और तारीख",
+                "subtitle": "गिनती, घड़ी और कैलेंडर"
+          },
+          "ta": {
+                "title": "எண்கள், நேரம் மற்றும் தேதிகள்",
+                "subtitle": "எண்ணிக்கை, கடிகாரம் மற்றும் நாட்காட்டி"
+          },
+          "ko": {
+                "title": "숫자, 시간 및 날짜",
+                "subtitle": "숫자 세기, 시각 및 달력"
+          },
+          "zh": {
+                "title": "数字、时间与日期",
+                "subtitle": "计数、钟点与日历"
+          }
+    });
+    registerSectionTranslations('passe_compose', {
+          "en": {
+                "title": "Passé Composé",
+                "subtitle": "Past Tense with Avoir & Être"
+          },
+          "fa": {
+                "title": "گذشته ساده (Passé Composé)",
+                "subtitle": "زمان گذشته با Avoir و Être"
+          },
+          "gu": {
+                "title": "પૂર્ણ ભૂતકાળ (Passé Composé)",
+                "subtitle": "Avoir અને Être સાથે ભૂતકાળ"
+          },
+          "hi": {
+                "title": "भूतकाल (Passé Composé)",
+                "subtitle": "Avoir और Être के साथ भूतकाल"
+          },
+          "ta": {
+                "title": "கடந்த காலம் (Passé Composé)",
+                "subtitle": "Avoir & Être உடன் கடந்த காலம்"
+          },
+          "ko": {
+                "title": "복합과거 (Passé Composé)",
+                "subtitle": "Avoir 및 Être 조동사 과거형"
+          },
+          "zh": {
+                "title": "复合过去时 (Passé Composé)",
+                "subtitle": "配合 Avoir 与 Être 的过去时"
+          }
+    });
+    registerSectionTranslations('object_pronouns', {
+          "en": {
+                "title": "Object Pronouns",
+                "subtitle": "Direct, Indirect & Stress Pronouns"
+          },
+          "fa": {
+                "title": "ضمایر مفعولی",
+                "subtitle": "مفعول مستقیم، غیرمستقیم و تاکیدی"
+          },
+          "gu": {
+                "title": "કર્મ સર્વનામ",
+                "subtitle": "પ્રત્યક્ષ, પરોક્ષ અને ભારવાચક સર્વનામ"
+          },
+          "hi": {
+                "title": "कर्म सर्वनाम",
+                "subtitle": "प्रत्यक्ष, अप्रत्यक्ष और बलात्मक सर्वनाम"
+          },
+          "ta": {
+                "title": "செயப்படுபொருள் பிரதிப்பெயர்கள்",
+                "subtitle": "நேரடி, மறைமுக மற்றும் அழுத்தப் பிரதிப்பெயர்கள்"
+          },
+          "ko": {
+                "title": "목적격 대명사",
+                "subtitle": "직접, 간접 및 강세형 대명사"
+          },
+          "zh": {
+                "title": "宾语代词",
+                "subtitle": "直接宾语、间接宾语与重读代词"
+          }
+    });
+    registerSectionTranslations('imperatives', {
+          "en": {
+                "title": "Imperative & Modal Verbs",
+                "subtitle": "Commands, Vouloir, Pouvoir, Devoir"
+          },
+          "fa": {
+                "title": "فعل امر و افعال وجهی",
+                "subtitle": "دستور، خواستن، توانستن، باید"
+          },
+          "gu": {
+                "title": "આજ્ઞાર્થ અને સહાયક ક્રિયાપદો",
+                "subtitle": "આદેશ, Vouloir, Pouvoir, Devoir"
+          },
+          "hi": {
+                "title": "आज्ञार्थक और मोडल क्रियाएं",
+                "subtitle": "आदेश, Vouloir, Pouvoir, Devoir"
+          },
+          "ta": {
+                "title": "ஏவல் மற்றும் துணை வினைகள்",
+                "subtitle": "கட்டளைகள், Vouloir, Pouvoir, Devoir"
+          },
+          "ko": {
+                "title": "명령법 및 조동사",
+                "subtitle": "명령형, Vouloir, Pouvoir, Devoir"
+          },
+          "zh": {
+                "title": "命令式与情态动词",
+                "subtitle": "祈使句、Vouloir、Pouvoir、Devoir"
+          }
+    });
+    registerSectionTranslations('useful_structures', {
+          "en": {
+                "title": "Useful Structures",
+                "subtitle": "Everyday Conversational Patterns"
+          },
+          "fa": {
+                "title": "ساختارهای کاربردی",
+                "subtitle": "الگوهای مکالمه روزمره"
+          },
+          "gu": {
+                "title": "ઉપયોગી રચનાઓ",
+                "subtitle": "રોજિંદા વાતચીતની પદ્ધતિઓ"
+          },
+          "hi": {
+                "title": "उपयोगी संरचनाएं",
+                "subtitle": "रोज़मर्रा की बातचीत के पैटर्न"
+          },
+          "ta": {
+                "title": "பயனுள்ள அமைப்புகள்",
+                "subtitle": "அன்றாட உரையாடல் முறைகள்"
+          },
+          "ko": {
+                "title": "유용한 구문",
+                "subtitle": "일상 회화 핵심 패턴"
+          },
+          "zh": {
+                "title": "实用句型",
+                "subtitle": "日常会话高频表达"
+          }
+    });
+    registerSectionTranslations('quebec_vocab', {
+          "en": {
+                "title": "Quebec French",
+                "subtitle": "Essential Expressions & Local Slang"
+          },
+          "fa": {
+                "title": "فرانسوی کبکی",
+                "subtitle": "اصطلاحات ضروری و عامیانه محلی"
+          },
+          "gu": {
+                "title": "ક્વિબેક ફ્રેન્ચ",
+                "subtitle": "મહત્વપૂર્ણ અભિવ્યક્તિઓ અને સ્થાનિક બોલી"
+          },
+          "hi": {
+                "title": "क्यूबेक फ्रेंच",
+                "subtitle": "प्रमुख अभिव्यक्तियाँ और स्थानीय बोलचाल"
+          },
+          "ta": {
+                "title": "கியூபெக் பிரெஞ்சு",
+                "subtitle": "முக்கிய சொற்றொடர்கள் மற்றும் உள்ளூர் வழக்கு"
+          },
+          "ko": {
+                "title": "퀘벡 프랑스어",
+                "subtitle": "필수 관용 표현 및 현지 슬랭"
+          },
+          "zh": {
+                "title": "魁北克法语",
+                "subtitle": "地道表达与本地俚语"
+          }
+    });
+    registerSectionTranslations('verb_endings', {
+          "en": {
+                "title": "Verb Endings",
+                "subtitle": "Conjugation Patterns & Endings"
+          },
+          "fa": {
+                "title": "شناسه‌های فعل",
+                "subtitle": "الگوها و پایانه‌های صرف فعل"
+          },
+          "gu": {
+                "title": "ક્રિયાપદના પ્રત્યયો",
+                "subtitle": "કાળ અને ક્રિયાપદની રચના"
+          },
+          "hi": {
+                "title": "क्रिया के प्रत्यय",
+                "subtitle": "क्रिया रूपांतरण के पैटर्न"
+          },
+          "ta": {
+                "title": "வினைச்சொல் முடிவுகள்",
+                "subtitle": "வினை மாற்ற முறைகள்"
+          },
+          "ko": {
+                "title": "동사 어미 변화",
+                "subtitle": "동사 활용 패턴 및 어미"
+          },
+          "zh": {
+                "title": "动词词尾变化",
+                "subtitle": "变位规律与词尾汇总"
+          }
+    });
+    registerSectionTranslations('pronominal', {
+          "en": {
+                "title": "50 Pronominal Verbs",
+                "subtitle": "Reflexive & Reciprocal Verbs"
+          },
+          "fa": {
+                "title": "۵۰ فعل ضمیری",
+                "subtitle": "افعال انعکاسی و متقابل"
+          },
+          "gu": {
+                "title": "૫૦ સર્વનામી ક્રિયાપદો",
+                "subtitle": "સ્વવાચક અને પરસ્પર ક્રિયાપદો"
+          },
+          "hi": {
+                "title": "50 सर्वनामी क्रियाएं",
+                "subtitle": "निजवाचक और पारस्परिक क्रियाएं"
+          },
+          "ta": {
+                "title": "50 பிரதிப்பெயர் வினைகள்",
+                "subtitle": "தற்கிழமை மற்றும் பரஸ்பர வினைகள்"
+          },
+          "ko": {
+                "title": "50개 대명동사",
+                "subtitle": "재귀동사 및 상호동사"
+          },
+          "zh": {
+                "title": "50个代词式动词",
+                "subtitle": "自反动词与相互动词"
+          }
+    });
+    registerSectionTranslations('cod_coi', {
+          "en": {
+                "title": "COD & COI",
+                "subtitle": "Direct vs. Indirect Objects"
+          },
+          "fa": {
+                "title": "مفعول مستقیم و غیرمستقیم",
+                "subtitle": "تفاوت COD و COI"
+          },
+          "gu": {
+                "title": "COD અને COI",
+                "subtitle": "પ્રત્યક્ષ વિ. પરોક્ષ કર્મ"
+          },
+          "hi": {
+                "title": "COD और COI",
+                "subtitle": "प्रत्यक्ष बनाम अप्रत्यक्ष कर्म"
+          },
+          "ta": {
+                "title": "COD & COI",
+                "subtitle": "நேரடி மற்றும் மறைமுக செயப்படுபொருள்"
+          },
+          "ko": {
+                "title": "직접목적보어(COD) & 간접목적보어(COI)",
+                "subtitle": "직접 목적어 vs 간접 목적어"
+          },
+          "zh": {
+                "title": "直接宾语(COD)与间接宾语(COI)",
+                "subtitle": "直宾与间宾对比"
+          }
+    });
+    registerSectionTranslations('futur_proche', {
+          "en": {
+                "title": "Futur Proche",
+                "subtitle": "Near Future with Aller + Infinitive"
+          },
+          "fa": {
+                "title": "آینده نزدیک",
+                "subtitle": "ساختار Aller + مصدر"
+          },
+          "gu": {
+                "title": "નજીકનો ભવિષ્યકાળ",
+                "subtitle": "Aller + ક્રિયાપદનું મૂળ રૂપ"
+          },
+          "hi": {
+                "title": "निकट भविष्य (Futur Proche)",
+                "subtitle": "Aller + मुख्य क्रिया"
+          },
+          "ta": {
+                "title": "அண்மை எதிர்காலம்",
+                "subtitle": "Aller + வினைச்சொல்"
+          },
+          "ko": {
+                "title": "근접미래 (Futur Proche)",
+                "subtitle": "Aller + 동사원형"
+          },
+          "zh": {
+                "title": "最近将来时 (Futur Proche)",
+                "subtitle": "Aller + 动词原形"
+          }
+    });
+    registerSectionTranslations('futur_simple', {
+          "en": {
+                "title": "Futur Simple",
+                "subtitle": "Simple Future Tense & Stems"
+          },
+          "fa": {
+                "title": "آینده ساده",
+                "subtitle": "زمان آینده ساده و ریشه‌ها"
+          },
+          "gu": {
+                "title": "સાદો ભવિષ્યકાળ",
+                "subtitle": "ભવિષ્યકાળ અને મૂળ રૂપો"
+          },
+          "hi": {
+                "title": "सामान्य भविष्य (Futur Simple)",
+                "subtitle": "भविष्य काल और धातु"
+          },
+          "ta": {
+                "title": "எளிய எதிர்காலம்",
+                "subtitle": "எதிர்காலம் மற்றும் வேர்ச்சொற்கள்"
+          },
+          "ko": {
+                "title": "단순미래 (Futur Simple)",
+                "subtitle": "단순미래 시제 및 어간"
+          },
+          "zh": {
+                "title": "简单将来时 (Futur Simple)",
+                "subtitle": "将来时变位与词干"
+          }
+    });
+    registerSectionTranslations('imparfait', {
+          "en": {
+                "title": "Imparfait",
+                "subtitle": "Past Habits, Descriptions & States"
+          },
+          "fa": {
+                "title": "گذشته استمراری (Imparfait)",
+                "subtitle": "عادت‌های گذشته، توصیف و وضعیت"
+          },
+          "gu": {
+                "title": "અપૂર્ણ ભૂતકાળ (Imparfait)",
+                "subtitle": "ભૂતકાળની ટેવો અને વર્ણન"
+          },
+          "hi": {
+                "title": "अपूर्ण भूतकाल (Imparfait)",
+                "subtitle": "पुरानी आदतें, विवरण और स्थितियां"
+          },
+          "ta": {
+                "title": "தொடர் கடந்த காலம் (Imparfait)",
+                "subtitle": "கடந்த கால பழக்கங்கள் மற்றும் விவரிப்புகள்"
+          },
+          "ko": {
+                "title": "반과거 (Imparfait)",
+                "subtitle": "과거의 습관, 묘사 및 상태"
+          },
+          "zh": {
+                "title": "未完成过去时 (Imparfait)",
+                "subtitle": "过去习惯、描写与状态"
+          }
+    });
+    registerSectionTranslations('pronom_y', {
+          "en": {
+                "title": "Le Pronom Y",
+                "subtitle": "Replacing Places & « À + Thing »"
+          },
+          "fa": {
+                "title": "ضمیر Y",
+                "subtitle": "جایگزینی مکان و ساختارهای با À"
+          },
+          "gu": {
+                "title": "સર્વનામ Y",
+                "subtitle": "સ્થળ અને « À + વસ્તુ » ની જગ્યાએ"
+          },
+          "hi": {
+                "title": "सर्वनाम Y",
+                "subtitle": "स्थान और « À + वस्तु » के लिए"
+          },
+          "ta": {
+                "title": "பிரதிப்பெயர் Y",
+                "subtitle": "இடங்கள் மற்றும் « À + பொருள் » மாற்றீடு"
+          },
+          "ko": {
+                "title": "중성대명사 Y",
+                "subtitle": "장소 및 « À + 사물 » 대체"
+          },
+          "zh": {
+                "title": "副代词 Y",
+                "subtitle": "替代地点与 « À + 事物 »"
+          }
+    });
+    registerSectionTranslations('conditionnel', {
+          "en": {
+                "title": "Conditionnel Présent",
+                "subtitle": "Politeness, Wishes & Hypotheticals"
+          },
+          "fa": {
+                "title": "شرطی حال",
+                "subtitle": "ادب، آرزوها و جملات فرضی"
+          },
+          "gu": {
+                "title": "વર્તમાન શરતી કાળ",
+                "subtitle": "નમ્રતા, ઇચ્છાઓ અને કલ્પના"
+          },
+          "hi": {
+                "title": "वर्तमान संभाव्य (Conditionnel)",
+                "subtitle": "विनम्रता, इच्छाएं और काल्पनिक वाक्य"
+          },
+          "ta": {
+                "title": "நிகழ்கால நிபந்தனை வினை",
+                "subtitle": "மரியாதை, விருப்பங்கள் மற்றும் கற்பனை"
+          },
+          "ko": {
+                "title": "현재 조건법",
+                "subtitle": "공손한 요청, 소망 및 가정"
+          },
+          "zh": {
+                "title": "现在条件式",
+                "subtitle": "礼貌请求、愿望与假设"
+          }
+    });
+    registerSectionTranslations('gerondif', {
+          "en": {
+                "title": "Le Gérondif",
+                "subtitle": "En + Present Participle (-ant)"
+          },
+          "fa": {
+                "title": "وجه وصفی حال (Gérondif)",
+                "subtitle": "ساختار En + صفت فاعلی (-ant)"
+          },
+          "gu": {
+                "title": "કૃદંત (Le Gérondif)",
+                "subtitle": "En + વર્તમાન કૃદંત (-ant)"
+          },
+          "hi": {
+                "title": "जेरंडिफ (Le Gérondif)",
+                "subtitle": "En + वर्तमान कृदंत (-ant)"
+          },
+          "ta": {
+                "title": "வினையெச்சம் (Le Gérondif)",
+                "subtitle": "En + நிகழ்கால வினையெச்சம் (-ant)"
+          },
+          "ko": {
+                "title": "제롱디프 (Le Gérondif)",
+                "subtitle": "En + 현재분사 (-ant)"
+          },
+          "zh": {
+                "title": "副动词 (Le Gérondif)",
+                "subtitle": "En + 现在分词 (-ant)"
+          }
+    });
+    registerSectionTranslations('passe_recent', {
+          "en": {
+                "title": "Passé Récent",
+                "subtitle": "Just Happened: Venir de + Infinitive"
+          },
+          "fa": {
+                "title": "گذشته بسیار نزدیک",
+                "subtitle": "هم‌اکنون اتفاق افتاده: Venir de + مصدر"
+          },
+          "gu": {
+                "title": "તાજેતરનો ભૂતકાળ",
+                "subtitle": "હમણાં જ બનેલું: Venir de + મૂળ રૂપ"
+          },
+          "hi": {
+                "title": "तत्काल भूतकाल (Passé Récent)",
+                "subtitle": "अभी-अभी हुआ: Venir de + क्रिया"
+          },
+          "ta": {
+                "title": "அண்மைக் கடந்த காலம்",
+                "subtitle": "இப்போதுதான் நடந்தது: Venir de + வினை"
+          },
+          "ko": {
+                "title": "근접과거 (Passé Récent)",
+                "subtitle": "방금 일어난 일: Venir de + 동사원형"
+          },
+          "zh": {
+                "title": "最近过去时 (Passé Récent)",
+                "subtitle": "刚刚发生：Venir de + 动词原形"
+          }
+    });
+    registerSectionTranslations('conjugation_master', {
+          "en": {
+                "title": "Master Conjugation",
+                "subtitle": "Interactive Verb Conjugator & Drills"
+          },
+          "fa": {
+                "title": "استاد صرف فعل",
+                "subtitle": "صرف‌کننده تعاملی افعال و تمرین‌ها"
+          },
+          "gu": {
+                "title": "માસ્ટર ક્રિયાપદ રચના",
+                "subtitle": "ઇન્ટરેક્ટિવ ક્રિયાપદ કોષ્ટક અને અભ્યાસ"
+          },
+          "hi": {
+                "title": "मास्टर क्रिया रूप",
+                "subtitle": "इंटरैक्टिव क्रिया संयुग्मन और अभ्यास"
+          },
+          "ta": {
+                "title": "முழுமையான வினை மாற்றம்",
+                "subtitle": "ஊடாடும் வினைச்சொல் பயிற்சி"
+          },
+          "ko": {
+                "title": "동사 변화 마스터",
+                "subtitle": "인터랙티브 동사 변화기 및 연습"
+          },
+          "zh": {
+                "title": "动词变位大师",
+                "subtitle": "互动动词变位器与综合训练"
+          }
+    });
+    registerSectionTranslations('prepositions_temps', {
+          "en": {
+                "title": "Time Prepositions",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "fa": {
+                "title": "حروف اضافه زمان",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "gu": {
+                "title": "સમયના નામયોગી અવ્યય",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "hi": {
+                "title": "समय के पूर्वसर्ग",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "ta": {
+                "title": "கால முன்னிடைச்சொற்கள்",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "ko": {
+                "title": "시간 전치사",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          },
+          "zh": {
+                "title": "时间介词",
+                "subtitle": "Depuis, Pendant, Pour, Il y a, Dans"
+          }
+    });
+    registerSectionTranslations('histoire_montreal', {
+          "en": {
+                "title": "History of Montreal",
+                "subtitle": "Timeline, Culture & Reading Practice"
+          },
+          "fa": {
+                "title": "تاریخچه مونترال",
+                "subtitle": "خط زمانی، فرهنگ و تمرین خواندن"
+          },
+          "gu": {
+                "title": "મોન્ટ્રીયલનો ઇતિહાસ",
+                "subtitle": "સમયરેખા, સંસ્કૃતિ અને વાંચન અભ્યાસ"
+          },
+          "hi": {
+                "title": "मॉन्ट्रियल का इतिहास",
+                "subtitle": "समयरेखा, संस्कृति और पठन अभ्यास"
+          },
+          "ta": {
+                "title": "மான்ட்ரியல் வரலாறு",
+                "subtitle": "காலக்கோடு, கலாச்சாரம் மற்றும் வாசிப்புப் பயிற்சி"
+          },
+          "ko": {
+                "title": "몬트리올의 역사",
+                "subtitle": "연대기, 문화 및 읽기 연습"
+          },
+          "zh": {
+                "title": "蒙特利尔历史",
+                "subtitle": "历史时间线、文化与阅读理解"
+          }
+    });
+
+    // Register missing UI quiz labels across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui || {}, {"quizLabel_dem":"Demonstratives Practice (Ce / Cette / Ces)","quizLabel_ve_compare":"Verb Endings Comparison (-er / -ir / -re)","quizLabel_ve_er":"Regular -ER Verbs Practice","quizLabel_ve_ir":"Regular -IR Verbs Practice","quizLabel_ve_re":"Regular -RE Verbs Practice","quizLabel_ve_pron":"Pronominal Verbs Practice"});
+      Object.assign(translations['fa'].ui || {}, {"quizLabel_dem":"تمرین صفات اشاره (Ce / Cette / Ces)","quizLabel_ve_compare":"مقایسه شناسه‌های فعل (-er / -ir / -re)","quizLabel_ve_er":"تمرین افعال باقاعده -ER","quizLabel_ve_ir":"تمرین افعال باقاعده -IR","quizLabel_ve_re":"تمرین افعال باقاعده -RE","quizLabel_ve_pron":"تمرین افعال ضمیری"});
+      Object.assign(translations['gu'].ui || {}, {"quizLabel_dem":"દર્શક વિશેષણોનો અભ્યાસ (Ce / Cette / Ces)","quizLabel_ve_compare":"ક્રિયાપદના પ્રત્યયોની તુલના (-er / -ir / -re)","quizLabel_ve_er":"નિયમિત -ER ક્રિયાપદોનો અભ્યાસ","quizLabel_ve_ir":"નિયમિત -IR ક્રિયાપદોનો અભ્યાસ","quizLabel_ve_re":"નિયમિત -RE ક્રિયાપદોનો અભ્યાસ","quizLabel_ve_pron":"સર્વનામી ક્રિયાપદોનો અભ્યાસ"});
+      Object.assign(translations['hi'].ui || {}, {"quizLabel_dem":"संकेतवाचक अभ्यास (Ce / Cette / Ces)","quizLabel_ve_compare":"क्रिया प्रत्यय तुलना (-er / -ir / -re)","quizLabel_ve_er":"नियमित -ER क्रियाओं का अभ्यास","quizLabel_ve_ir":"नियमित -IR क्रियाओं का अभ्यास","quizLabel_ve_re":"नियमित -RE क्रियाओं का अभ्यास","quizLabel_ve_pron":"सर्वनामी क्रियाओं का अभ्यास"});
+      Object.assign(translations['ta'].ui || {}, {"quizLabel_dem":"சுட்டுப் பெயர்கள் பயிற்சி (Ce / Cette / Ces)","quizLabel_ve_compare":"வினை முடிவுகள் ஒப்பீடு (-er / -ir / -re)","quizLabel_ve_er":"வழக்கமான -ER வினைகள் பயிற்சி","quizLabel_ve_ir":"வழக்கமான -IR வினைகள் பயிற்சி","quizLabel_ve_re":"வழக்கமான -RE வினைகள் பயிற்சி","quizLabel_ve_pron":"பிரதிப்பெயர் வினைகள் பயிற்சி"});
+      Object.assign(translations['ko'].ui || {}, {"quizLabel_dem":"지시형용사 연습 (Ce / Cette / Ces)","quizLabel_ve_compare":"동사 어미 비교 (-er / -ir / -re)","quizLabel_ve_er":"규칙 -ER 동사 연습","quizLabel_ve_ir":"규칙 -IR 동사 연습","quizLabel_ve_re":"규칙 -RE 동사 연습","quizLabel_ve_pron":"대명동사 연습"});
+      Object.assign(translations['zh'].ui || {}, {"quizLabel_dem":"指示形容词练习 (Ce / Cette / Ces)","quizLabel_ve_compare":"动词词尾对比 (-er / -ir / -re)","quizLabel_ve_er":"规则 -ER 动词练习","quizLabel_ve_ir":"规则 -IR 动词练习","quizLabel_ve_re":"规则 -RE 动词练习","quizLabel_ve_pron":"代词式动词练习"});
+    }
+
+
+    // Register Progress Card & Level Filter translations across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui || {}, {
+        level_all: "All Levels", level_a1: "Beginner", level_a2: "Elementary", level_b1: "Intermediate",
+        modules_completed: "modules completed", day_label: "Day", practice_streak: "Practice Streak",
+        spaced_review: "Spaced Review:", items_due: "items due"
+      });
+      Object.assign(translations['fa'].ui || {}, {
+        level_all: "همه سطوح", level_a1: "مبتدی", level_a2: "پایه", level_b1: "متوسط",
+        modules_completed: "بخش تکمیل شده", day_label: "روز", practice_streak: "تداوم تمرین",
+        spaced_review: "مرور زمان‌بندی‌شده:", items_due: "مورد برای مرور"
+      });
+      Object.assign(translations['gu'].ui || {}, {
+        level_all: "બધા સ્તરો", level_a1: "શરૂઆત", level_a2: "પ્રાથમિક", level_b1: "મધ્યમ",
+        modules_completed: "મોડ્યુલ પૂર્ણ", day_label: "દિવસ", practice_streak: "પ્રેક્ટિસ સ્ટ્રીક",
+        spaced_review: "સ્પેસ્ડ રિવ્યુ:", items_due: "બાકી આઇટમ્સ"
+      });
+      Object.assign(translations['hi'].ui || {}, {
+        level_all: "सभी स्तर", level_a1: "शुरुआती", level_a2: "प्राथमिक", level_b1: "मध्यम",
+        modules_completed: "मॉड्यूल पूर्ण", day_label: "दिन", practice_streak: "अभ्यास स्ट्रीक",
+        spaced_review: "स्पेस्ड रिव्यू:", items_due: "बकाया आइटम"
+      });
+      Object.assign(translations['ta'].ui || {}, {
+        level_all: "அனைத்து நிலைகள்", level_a1: "ஆரம்பம்", level_a2: "அடிப்படை", level_b1: "இடைநிலை",
+        modules_completed: "பகுதிகள் முடிந்தன", day_label: "நாள்", practice_streak: "பயிற்சி தொடர்ச்சி",
+        spaced_review: "இடைவெளி மீள்பார்வை:", items_due: "மீதமுள்ளவை"
+      });
+      Object.assign(translations['ko'].ui || {}, {
+        level_all: "전체 레벨", level_a1: "입문", level_a2: "초급", level_b1: "중급",
+        modules_completed: "모듈 완료", day_label: "일", practice_streak: "연속 학습",
+        spaced_review: "간격 반복 복습:", items_due: "복습 대기"
+      });
+      Object.assign(translations['zh'].ui || {}, {
+        level_all: "全部等级", level_a1: "入门", level_a2: "初级", level_b1: "中级",
+        modules_completed: "个模块已完成", day_label: "天", practice_streak: "连续练习",
+        spaced_review: "间隔复习：", items_due: "项待复习"
+      });
+    }
+
+    // Register quick_rules header translation across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, { quick_rules: "Quick Rules & Exceptions" });
+      Object.assign(translations['fa'].ui, { quick_rules: "قوانین سریع و استثناها" });
+      Object.assign(translations['gu'].ui, { quick_rules: "ઝડપી નિયમો અને અપવાદો" });
+      Object.assign(translations['hi'].ui, { quick_rules: "त्वरित नियम और अपवाद" });
+      Object.assign(translations['ta'].ui, { quick_rules: "விரைவு விதிகள் மற்றும் விதிவிலக்குகள்" });
+      Object.assign(translations['ko'].ui, { quick_rules: "핵심 규칙 및 예외" });
+      Object.assign(translations['zh'].ui, { quick_rules: "快速规则与例外" });
+    }
+
+    // Register sidebar grammar abbreviation translations (masc., fem., plural, etc.)
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, {
+        side_masc_sg: "masc. sg.", side_fem_sg: "fem. sg.", side_masc: "masc.", side_fem: "fem.",
+        side_plural: "plural", side_masc_pl: "masc. pl.", side_fem_pl: "fem. pl.",
+        side_before_vowel_h: "before vowel/h", side_before_vowel: "before vowel"
+      });
+      Object.assign(translations['fa'].ui, {
+        side_masc_sg: "مذکر مفرد", side_fem_sg: "مؤنث مفرد", side_masc: "مذکر", side_fem: "مؤنث",
+        side_plural: "جمع", side_masc_pl: "مذکر جمع", side_fem_pl: "مؤنث جمع",
+        side_before_vowel_h: "پیش از مصوت / h", side_before_vowel: "پیش از مصوت"
+      });
+      Object.assign(translations['gu'].ui, {
+        side_masc_sg: "પુલ્લિંગ એકવચન", side_fem_sg: "સ્ત્રીલિંગ એકવચન", side_masc: "પુલ્લિંગ", side_fem: "સ્ત્રીલિંગ",
+        side_plural: "બહુવચન", side_masc_pl: "પુલ્લિંગ બહુવચન", side_fem_pl: "સ્ત્રીલિંગ બહુવચન",
+        side_before_vowel_h: "સ્વર / h પહેલાં", side_before_vowel: "સ્વર પહેલાં"
+      });
+      Object.assign(translations['hi'].ui, {
+        side_masc_sg: "पुल्लिंग एकवचन", side_fem_sg: "स्त्रीलिंग एकवचन", side_masc: "पुल्लिंग", side_fem: "स्त्रीलिंग",
+        side_plural: "बहुवचन", side_masc_pl: "पुल्लिंग बहुवचन", side_fem_pl: "स्त्रीलिंग बहुवचन",
+        side_before_vowel_h: "स्वर / h से पहले", side_before_vowel: "स्वर से पहले"
+      });
+      Object.assign(translations['ta'].ui, {
+        side_masc_sg: "ஆண்பால் ஒருமை", side_fem_sg: "பெண்பால் ஒருமை", side_masc: "ஆண்பால்", side_fem: "பெண்பால்",
+        side_plural: "பன்மை", side_masc_pl: "ஆண்பால் பன்மை", side_fem_pl: "பெண்பால் பன்மை",
+        side_before_vowel_h: "உயிர் / h முன்", side_before_vowel: "உயிர் முன்"
+      });
+      Object.assign(translations['ko'].ui, {
+        side_masc_sg: "남성 단수", side_fem_sg: "여성 단수", side_masc: "남성", side_fem: "여성",
+        side_plural: "복수", side_masc_pl: "남성 복수", side_fem_pl: "여성 복수",
+        side_before_vowel_h: "모음 / h 앞", side_before_vowel: "모음 앞"
+      });
+      Object.assign(translations['zh'].ui, {
+        side_masc_sg: "阳性单数", side_fem_sg: "阴性单数", side_masc: "阳性", side_fem: "阴性",
+        side_plural: "复数", side_masc_pl: "阳性复数", side_fem_pl: "阴性复数",
+        side_before_vowel_h: "元音 / h 前", side_before_vowel: "元音前"
+      });
+    }
+
+    // Register Easy / Medium / Hard difficulty mode translations across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, {
+        diff_easy: "Easy", diff_medium: "Medium", diff_hard: "Hard",
+        diff_easy_desc: "Showing core foundational rules & essential examples for this topic.",
+        diff_med_desc: "Showing complete balanced rules, tables, and interactive practice.",
+        diff_hard_desc: "Showing full rules + B1–B2 spontaneous production & Quebec register challenge.",
+        diff_hard_challenge_title: "Advanced (B1–B2) Challenge",
+        diff_hard_challenge_desc: "Combine this topic spontaneously with Quebec spoken register, negation, and complex clauses without looking at the English hints."
+      });
+      Object.assign(translations['fa'].ui, {
+        diff_easy: "آسان", diff_medium: "متوسط", diff_hard: "پیشرفته",
+        diff_easy_desc: "نمایش قواعد پایه و مثال‌های ضروری برای این مبحث.",
+        diff_med_desc: "نمایش کامل قواعد، جداول و تمرین‌های تعاملی.",
+        diff_hard_desc: "نمایش کامل + چالش سطح B1–B2 و کاربرد محاوره‌ای کبکی.",
+        diff_hard_challenge_title: "چالش سطح پیشرفته (B1–B2)",
+        diff_hard_challenge_desc: "این ساختار را بدون نگاه کردن به ترجمه انگلیسی، با جملات منفی و لحن گفتاری کبکی ترکیب کنید."
+      });
+      Object.assign(translations['gu'].ui, {
+        diff_easy: "સરળ", diff_medium: "મધ્યમ", diff_hard: "અઘરું",
+        diff_easy_desc: "આ વિષયના મુખ્ય પાયાના નિયમો અને જરૂરી ઉદાહરણો.",
+        diff_med_desc: "સંપૂર્ણ નિયમો, કોષ્ટકો અને ઇન્ટરેક્ટિવ પ્રેક્ટિસ.",
+        diff_hard_desc: "સંપૂર્ણ નિયમો + B1–B2 સ્તરની ક્વિબેક બોલચાલની ચેલેન્જ.",
+        diff_hard_challenge_title: "એડવાન્સ્ડ (B1–B2) ચેલેન્જ",
+        diff_hard_challenge_desc: "અંગ્રેજી મદદ વગર નકાર અને જટિલ વાક્યો સાથે આ વિષયનો ઉપયોગ કરો."
+      });
+      Object.assign(translations['hi'].ui, {
+        diff_easy: "आसान", diff_medium: "मध्यम", diff_hard: "कठिन",
+        diff_easy_desc: "इस विषय के मुख्य बुनियादी नियम और आवश्यक उदाहरण।",
+        diff_med_desc: "पूर्ण संतुलित नियम, तालिकाएँ और इंटरैक्टिव अभ्यास।",
+        diff_hard_desc: "पूर्ण नियम + B1–B2 स्तर और क्यूबेक बोलचाल की चुनौती।",
+        diff_hard_challenge_title: "एडवांस्ड (B1–B2) चैलेंज",
+        diff_hard_challenge_desc: "बिना अंग्रेजी संकेत देखे नकारात्मक और जटिल वाक्यों में इस विषय का स्वतः प्रयोग करें।"
+      });
+      Object.assign(translations['ta'].ui, {
+        diff_easy: "எளிது", diff_medium: "நடுத்தரம்", diff_hard: "கடினம்",
+        diff_easy_desc: "இந்தத் தலைப்பின் அடிப்படை விதிகள் மற்றும் முக்கிய உதாரணங்கள்.",
+        diff_med_desc: "முழுமையான விதிகள், அட்டவணைகள் மற்றும் பயிற்சிகள்.",
+        diff_hard_desc: "முழு விதிகள் + B1–B2 கியூபெக் பேச்சு வழக்கு சவால்.",
+        diff_hard_challenge_title: "மேம்பட்ட (B1–B2) சவால்",
+        diff_hard_challenge_desc: "ஆங்கில குறிப்புகளைப் பார்க்காமல் எதிர்மறை மற்றும் சிக்கலான வாக்கியங்களில் இதைப் பயன்படுத்தவும்."
+      });
+      Object.assign(translations['ko'].ui, {
+        diff_easy: "쉬움", diff_medium: "보통", diff_hard: "어려움",
+        diff_easy_desc: "이 주제의 핵심 기초 규칙과 필수 예문만 표시합니다.",
+        diff_med_desc: "전체 규칙, 표 및 인터랙티브 연습을 모두 표시합니다.",
+        diff_hard_desc: "전체 규칙 + B1–B2 실전 작문 및 퀘벡 구어체 챌린지를 표시합니다.",
+        diff_hard_challenge_title: "고급 (B1–B2) 챌린지",
+        diff_hard_challenge_desc: "영어 힌트를 보지 않고 부정문, 복문 및 퀘벡 구어체와 결합해 보세요."
+      });
+      Object.assign(translations['zh'].ui, {
+        diff_easy: "简单", diff_medium: "中等", diff_hard: "困难",
+        diff_easy_desc: "仅显示本主题的核心基础规则与必备例句。",
+        diff_med_desc: "显示完整均衡的语法规则、表格与互动练习。",
+        diff_hard_desc: "显示完整规则 + B1–B2 进阶输出与魁北克口语挑战。",
+        diff_hard_challenge_title: "高阶 (B1–B2) 挑战",
+        diff_hard_challenge_desc: "尝试在不看英文提示的情况下，将其与否定句、复合从句及魁北克口语自然结合。"
+      });
+    }
+
+    // Register B2 level label & Sections 36-38 translations across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, { level_b2: "Upper-Intermediate" });
+      Object.assign(translations['fa'].ui, { level_b2: "فوق متوسط" });
+      Object.assign(translations['gu'].ui, { level_b2: "ઉચ્ચ-મધ્યમ" });
+      Object.assign(translations['hi'].ui, { level_b2: "उच्च-मध्यम" });
+      Object.assign(translations['ta'].ui, { level_b2: "மேல்-இடைநிலை" });
+      Object.assign(translations['ko'].ui, { level_b2: "중상급" });
+      Object.assign(translations['zh'].ui, { level_b2: "中高级" });
+    }
+
+    registerSectionTranslations('discours_indirect', {
+      en: { title: "Reported Speech (B2)", subtitle: "Discours Indirect & Tense Backshifting", '0_english': "When the reporting verb is in the past (il a dit que), tenses shift backward.", '1_english': "Time and place expressions also shift when reporting speech from the past." },
+      fa: { title: "نقل قول غیرمستقیم (B2)", subtitle: "تطابق زمان‌ها در نقل قول", '0_english': "وقتی فعل نقل‌قول در گذشته باشد، زمان جملات یک پله به عقب می‌رود.", '1_english': "قیدهای زمان و مکان در نقل قول غیرمستقیم." },
+      gu: { title: "પરોક્ષ કથન (B2)", subtitle: "Discours Indirect અને કાળનું પરિવર્તન", '0_english': "જ્યારે મુખ્ય ક્રિયાપદ ભૂતકાળમાં હોય ત્યારે કાળ બદલાય છે.", '1_english': "સમય અને સ્થળના શબ્દોમાં ફેરફાર." },
+      hi: { title: "अप्रत्यक्ष कथन (B2)", subtitle: "Discours Indirect और काल परिवर्तन", '0_english': "जब मुख्य क्रिया भूतकाल में हो, तो वाक्य का काल पीछे चला जाता है।", '1_english': "समय और स्थान के शब्दों में परिवर्तन।" },
+      ta: { title: "மறைமுகக் கூற்று (B2)", subtitle: "Discours Indirect & கால மாற்றம்", '0_english': "கடந்த காலத்தில் கூறும்போது காலங்கள் பின்னோக்கி மாறும்.", '1_english': "நேர மற்றும் இடச் சொற்களின் மாற்றம்." },
+      ko: { title: "간접화법 (B2)", subtitle: "시제 일치 및 간접화법 변환", '0_english': "전달 동사가 과거형일 때 시제가 한 단계 과거로 이동합니다.", '1_english': "간접화법에서의 시간 및 장소 표현 변화." },
+      zh: { title: "间接引语 (B2)", subtitle: "时态配合与间接引语转换", '0_english': "当主句引导动词为过去时，从句时态需相应向后推移。", '1_english': "间接引语中的时间与地点状语变化。" }
+    });
+
+    registerSectionTranslations('connecteurs_logiques', {
+      en: { title: "Logical Connectors (B2)", subtitle: "Concession, Opposition, Cause, Consequence & Goal", '0_english': "Essential B2 connectors to contrast ideas and build nuanced arguments.", '1_english': "Expressing precise causes, consequences, and goals in formal French." },
+      fa: { title: "ربط‌دهنده‌های منطقی (B2)", subtitle: "تقابل، علت، نتیجه و هدف", '0_english': "ربط‌دهنده‌های ضروری سطح B2 برای بیان تضاد و استدلال.", '1_english': "بیان دقیق علت، نتیجه و هدف در فرانسوی رسمی." },
+      gu: { title: "તાર્કિક સંયોજકો (B2)", subtitle: "વિરોધ, કારણ, પરિણામ અને હેતુ", '0_english': "વિચારોની તુલના અને દલીલ કરવા માટેના B2 સંયોજકો.", '1_english': "ઔપચારિક ફ્રેન્ચમાં કારણ, પરિણામ અને હેતુ." },
+      hi: { title: "तार्किक संयोजक (B2)", subtitle: "विरोध, कारण, परिणाम और उद्देश्य", '0_english': "विचारों में अंतर दिखाने और तर्क करने के लिए प्रमुख B2 संयोजक।", '1_english': "औपचारिक फ्रेंच में कारण, परिणाम और उद्देश्य।" },
+      ta: { title: "தர்க்க இணைப்புச் சொற்கள் (B2)", subtitle: "எதிர்ப்பு, காரணம், விளைவு மற்றும் நோக்கம்", '0_english': "கருத்துகளை ஒப்பிட்டு வாதிடுவதற்கான B2 இணைப்புச் சொற்கள்.", '1_english': "முறையான பிரெஞ்சில் காரணம், விளைவு மற்றும் நோக்கம்." },
+      ko: { title: "논리 연결어 (B2)", subtitle: "양보, 대조, 원인, 결과 및 목적", '0_english': "논리적인 주장과 대조를 위한 필수 B2 연결어.", '1_english': "격식 있는 프랑스어에서의 원인, 결과 및 목적 표현." },
+      zh: { title: "逻辑连接词 (B2)", subtitle: "让步、对比、原因、结果与目的", '0_english': "用于对比观点与构建严密论证的核心 B2 连接词。", '1_english': "正式法语中精确表达原因、结果与目的的句型。" }
+    });
+
+    registerSectionTranslations('voix_passive', {
+      en: { title: "Passive Voice & Impersonal (B2)", subtitle: "Passive Voice, « On » / « Se faire » & Impersonal Verbs", '0_english': "The passive voice shifts focus to the recipient; the past participle agrees with the subject.", '1_english': "French often avoids heavy passives using « on », pronominal passive, or « se faire »." },
+      fa: { title: "مجهول و ساختارهای غیرشخصی (B2)", subtitle: "ساختار مجهول، جایگزین‌های « On » و افعال غیرشخصی", '0_english': "در حالت مجهول، اسم مفعول همیشه با فاعل مطابقت می‌کند.", '1_english': "در فرانسوی به جای مجهول سنگین اغلب از « on » یا « se faire » استفاده می‌شود." },
+      gu: { title: "કર્મણિ પ્રયોગ અને અવ્યક્તિક ક્રિયાપદો (B2)", subtitle: "Passive Voice, « On » / « Se faire »", '0_english': "કર્મણિ પ્રયોગમાં ભૂતકૃદંત કર્તા મુજબ બદલાય છે.", '1_english': "ફ્રેન્ચમાં બોલચાલમાં « on » અથવા « se faire » નો વધુ ઉપયોગ થાય છે." },
+      hi: { title: "कर्मवाच्य और अव्यक्तिक रूप (B2)", subtitle: "Passive Voice, « On » / « Se faire »", '0_english': "कर्मवाच्य में भूतकृदंत हमेशा कर्ता के अनुसार बदलता है।", '1_english': "फ्रेंच में अक्सर भारी कर्मवाच्य की जगह « on » या « se faire » का प्रयोग होता है।" },
+      ta: { title: "செயப்பாட்டு வினை (B2)", subtitle: "Passive Voice, « On » / « Se faire »", '0_english': "செயப்பாட்டு வினையில் வினையெச்சம் எழுவாயுடன் இணையும்.", '1_english': "பிரெஞ்சில் « on » அல்லது « se faire » அதிகம் பயன்படுத்தப்படுகிறது." },
+      ko: { title: "수동태 및 비인칭 구문 (B2)", subtitle: "수동태, « On » / « Se faire » 대체 표현", '0_english': "수동태에서 과거분사는 주어의 성수에 일치합니다.", '1_english': "프랑스어에서는 무거운 수동태 대신 « on »이나 « se faire »를 자주 씁니다." },
+      zh: { title: "被动语态与无人称句型 (B2)", subtitle: "被动语态、「On」/「Se faire」替代法", '0_english': "被动语态中过去分词必须与主语进行性数配合。", '1_english': "法语口语和书面语常使用 « on » 或 « se faire » 替代繁琐的被动语态。" }
+    });
+
+    // Register Sections 39-43 (B2) translations across all 7 languages
+    registerSectionTranslations('subjonctif_passe', {
+      en: { title: "Past Subjunctive & Nuances (B2)", subtitle: "Subjonctif Passé vs. Présent & Indicative vs. Subjunctive", '0_english': "Used when the action in the subordinate clause happened BEFORE the main verb.", '1_english': "Verbs of opinion take Indicative in affirmative, Subjunctive in negative/interrogative." },
+      fa: { title: "التزامی گذشته و ظرایف (B2)", subtitle: "التزامی گذشته در برابر حال و اخباری", '0_english': "وقتی فعل پیرو پیش از فعل اصلی رخ داده باشد.", '1_english': "افعال نظر در حالت مثبت اخباری و در منفی التزامی می‌گیرند." },
+      gu: { title: "ભૂતકાળ સબજંક્ટિવ (B2)", subtitle: "Subjonctif Passé વિ. Indicatif", '0_english': "જ્યારે ગૌણ વાક્યની ક્રિયા મુખ્ય ક્રિયા પહેલાં બની હોય.", '1_english': "હકારમાં Indicatif અને નકારમાં Subjonctif વપરાય છે." },
+      hi: { title: "भूतकाल सबजंक्टिव (B2)", subtitle: "Subjonctif Passé बनाम Indicatif", '0_english': "जब आश्रित उपवाक्य की क्रिया मुख्य क्रिया से पहले हुई हो।", '1_english': "सकारात्मक में Indicatif और नकारात्मक में Subjonctif लगता है।" },
+      ta: { title: "கடந்தகால சப்ஜங்க்டிவ் (B2)", subtitle: "Subjonctif Passé & நுணுக்கங்கள்", '0_english': "துணை வினை முதன்மை வினைக்கு முன் நடந்தால் பயன்படும்.", '1_english': "நேர்மறையில் Indicatif மற்றும் எதிர்மறையில் Subjonctif வரும்." },
+      ko: { title: "과거 접속법 및 뉘앙스 (B2)", subtitle: "과거 접속법 vs 현재 접속법 & 직설법", '0_english': "종속절의 행동이 주절보다 먼저 일어났을 때 사용합니다.", '1_english': "의견 동사는 긍정문에서 직설법, 부정/의문문에서 접속법을 씁니다." },
+      zh: { title: "过去虚拟式与语气辨析 (B2)", subtitle: "过去虚拟式 vs 现在虚拟式及直陈式", '0_english': "当从句动作发生在主句动作之前时使用过去虚拟式。", '1_english': "观点动词肯定句用直陈式，否定或疑问句用虚拟式。" }
+    });
+
+    registerSectionTranslations('pronoms_relatifs_composes', {
+      en: { title: "Compound Relative Pronouns (B2)", subtitle: "Lequel, Auquel, Duquel & Spatial Prepositions", '0_english': "Used after prepositions when referring to things or places.", '1_english': "When preceded by « à » or « de », lequel contracts to auquel / duquel." },
+      fa: { title: "ضمایر موصولی مرکب (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "پس از حروف اضافه برای اشاره به اشیا و مکان‌ها.", '1_english': "ادغام اجباری با à و de به صورت auquel و duquel." },
+      gu: { title: "સંયુક્ત સાપેક્ષ સર્વનામ (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "વસ્તુઓ કે સ્થળ માટે નામયોગી અવ્યય પછી વપરાય છે.", '1_english': "à અને de સાથે જોડાઈને auquel / duquel બને છે." },
+      hi: { title: "संयुक्त संबंधवाचक सर्वनाम (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "वस्तुओं या स्थानों के लिए पूर्वसर्ग के बाद प्रयुक्त।", '1_english': "à और de के साथ मिलकर auquel / duquel बनता है।" },
+      ta: { title: "கூட்டு தொடர்பு பிரதிப்பெயர்கள் (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "பொருட்கள் மற்றும் இடங்களுக்கு முன்னிடைச்சொல்லுக்குப் பின் வரும்.", '1_english': "à மற்றும் de உடன் இணைந்து auquel / duquel ஆகும்." },
+      ko: { title: "복합 관계대명사 (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "사물이나 장소를 가리킬 때 전치사 뒤에 사용합니다.", '1_english': "à와 de가 앞에 오면 auquel, duquel로 축약됩니다." },
+      zh: { title: "复合关系代词 (B2)", subtitle: "Lequel, Auquel, Duquel", '0_english': "在介词后指代事物或地点时使用。", '1_english': "与介词 à 或 de 缩合为 auquel / duquel。" }
+    });
+
+    registerSectionTranslations('doubles_pronoms', {
+      en: { title: "Double Object Pronouns (B2)", subtitle: "Pronoun Order: COD + COI + Y / En", '0_english': "Follow the strict left-to-right order before the verb.", '1_english': "In affirmative commands, pronouns follow the verb with hyphens." },
+      fa: { title: "ضمایر مفعولی دوتایی (B2)", subtitle: "ترتیب قرارگیری COD + COI + Y / En", '0_english': "ترتیب دقیق ضمایر پیش از فعل.", '1_english': "در فعل امر مثبت، ضمایر با خط تیره پس از فعل می‌آیند." },
+      gu: { title: "બેવડા કર્મ સર્વનામ (B2)", subtitle: "સર્વનામનો ક્રમ: COD + COI + Y / En", '0_english': "ક્રિયાપદ પહેલાં સર્વનામનો ચોક્કસ ક્રમ.", '1_english': "હકાર આજ્ઞાર્થમાં ક્રિયાપદ પછી ડેશ સાથે મુકાય છે." },
+      hi: { title: "दोहरे कर्म सर्वनाम (B2)", subtitle: "सर्वनाम क्रम: COD + COI + Y / En", '0_english': "क्रिया से पहले सर्वनामों का निश्चित क्रम।", '1_english': "सकारात्मक आज्ञार्थक में क्रिया के बाद हाइफन के साथ आते हैं।" },
+      ta: { title: "இரட்டை செயப்படுபொருள் (B2)", subtitle: "வரிசை: COD + COI + Y / En", '0_english': "வினைக்கு முன் பிரதிப்பெயர்களின் சரியான வரிசை.", '1_english': "நேர்மறை ஏவலில் வினைக்குப் பின் இடைக்கோட்டுடன் வரும்." },
+      ko: { title: "이중 목적 대명사 (B2)", subtitle: "대명사 어순: COD + COI + Y / En", '0_english': "동사 앞에서의 엄격한 대명사 배열 순서.", '1_english': "긍정 명령문에서는 동사 뒤에 하이픈으로 연결합니다." },
+      zh: { title: "双宾语代词 (B2)", subtitle: "代词排列顺序：COD + COI + Y / En", '0_english': "动词前双宾语代词的严格排列顺序。", '1_english': "肯定命令式中，代词用连字符接在动词后面。" }
+    });
+
+    registerSectionTranslations('participe_present', {
+      en: { title: "Present Participle & Verbal Adj. (B2)", subtitle: "Formal Style, Invariability & Spelling", '0_english': "The present participle is invariable and replaces « qui + verb ».", '1_english': "Distinguish invariable participles from agreeing verbal adjectives." },
+      fa: { title: "وجه وصفی حال و صفت فعلی (B2)", subtitle: "سبک رسمی، تغییرناپذیری و املا", '0_english': "وجه وصفی حال تغییرناپذیر است و جایگزین « qui + فعل » می‌شود.", '1_english': "تفاوت املایی وجه وصفی حال و صفت فعلی." },
+      gu: { title: "વર્તમાન કૃદંત અને વિશેષણ (B2)", subtitle: "ઔપચારિક શૈલી અને જોડણી", '0_english': "વર્તમાન કૃદંત બદલાતું નથી અને « qui + ક્રિયાપદ » ની જગ્યાએ આવે છે.", '1_english': "અપરિવર્તનશીલ કૃદંત અને વિશેષણ વચ્ચેનો તફાવત." },
+      hi: { title: "वर्तमान कृदंत और क्रियाविशेषण (B2)", subtitle: "औपचारिक शैली और वर्तनी", '0_english': "वर्तमान कृदंत अपरिवर्तनीय होता है और « qui + क्रिया » की जगह लेता है।", '1_english': "अपरिवर्तनीय कृदंत और विशेषण में अंतर।" },
+      ta: { title: "நிகழ்கால வினையெச்சம் (B2)", subtitle: "முறையான நடை மற்றும் எழுத்துப்பிழை", '0_english': "நிகழ்கால வினையெச்சம் மாறாதது மற்றும் « qui + வினை »க்குப் பதிலாக வரும்.", '1_english': "வினையெச்சத்திற்கும் பெயரடைக்கும் உள்ள வேறுபாடு." },
+      ko: { title: "현재분사 및 동사적 형용사 (B2)", subtitle: "격식체, 불변성 및 철자 구분", '0_english': "현재분사는 불변이며 « qui + 동사 »를 대체합니다.", '1_english': "불변 현재분사와 성수 일치하는 동사적 형용사의 철자 구분." },
+      zh: { title: "现在分词与动形容词 (B2)", subtitle: "书面语风格、不变性与拼写区分", '0_english': "现在分词词形不变，常替代 « qui + 动词 » 从句。", '1_english': "区分词形不变的现在分词与需性数配合的动形容词。" }
+    });
+
+    registerSectionTranslations('argumentation_tefaq', {
+      en: { title: "Argumentation & Opinion (B2)", subtitle: "Expressing Views & Structuring Debates (TEFAQ / TCF)", '0_english': "High-level expressions to present your viewpoint clearly in B2 exams.", '1_english': "Nuancing and conceding points gracefully for B2/C1 fluency." },
+      fa: { title: "استدلال و بیان نظر (B2)", subtitle: "ساختاردهی بحث برای آزمون TEFAQ / TCF", '0_english': "عبارات سطح بالا برای بیان شفاف دیدگاه در آزمون‌های B2.", '1_english': "تعدیل نظر و امتیازدهی ظریف در مکالمه." },
+      gu: { title: "દલીલ અને અભિપ્રાય (B2)", subtitle: "TEFAQ / TCF માટે ચર્ચાનું માળખું", '0_english': "B2 પરીક્ષામાં સ્પષ્ટ રીતે મત રજૂ કરવા માટેની અભિવ્યક્તિઓ.", '1_english': "બંને બાજુઓની સંતુલિત રજૂઆત." },
+      hi: { title: "तर्क और विचार अभिव्यक्ति (B2)", subtitle: "TEFAQ / TCF के लिए वाद-विवाद संरचना", '0_english': "B2 परीक्षा में अपने विचार स्पष्ट रूप से रखने के लिए उच्च-स्तरीय अभिव्यक्तियाँ।", '1_english': "संतुलित तरीके से सहमति और असहमति जताना।" },
+      ta: { title: "வாதம் மற்றும் கருத்து (B2)", subtitle: "TEFAQ / TCF விவாத அமைப்பு", '0_english': "B2 தேர்வுகளில் உங்கள் கருத்தைத் தெளிவாக முன்வைக்கும் தொடர்கள்.", '1_english': "இரு பக்கங்களையும் சமநிலையுடன் முன்வைத்தல்." },
+      ko: { title: "논증 및 의견 표현 (B2)", subtitle: "TEFAQ / TCF 시험 대비 토론 구조화", '0_english': "B2 시험에서 자신의 의견을 명확하게 제시하는 고급 표현.", '1_english': "유창한 B2/C1 회화를 위한 양보 및 뉘앙스 조절 표현." },
+      zh: { title: "论证与观点表达 (B2)", subtitle: "TEFAQ / TCF 考试辩论与观点结构", '0_english': "在 B2 考试中清晰表达个人观点的高级句型。", '1_english': "流利度必备的委婉让步与观点平衡表达。" }
+    });
+
+    // Register remaining missing sections (nouns, verbs) across all 7 languages
+    registerSectionTranslations('nouns', {
+      en: { title: "Nouns & Gender", subtitle: "Masculine, Feminine & Plural Forms" },
+      fa: { title: "اسم‌ها و جنسیت", subtitle: "مذکر، مؤنث و جمع بستن" },
+      gu: { title: "નામ અને લિંગ", subtitle: "પુલ્લિંગ, સ્ત્રીલિંગ અને બહુવચન" },
+      hi: { title: "संज्ञा और लिंग", subtitle: "पुल्लिंग, स्त्रीलिंग और बहुवचन" },
+      ta: { title: "பெயர்ச்சொற்கள் மற்றும் பால்", subtitle: "ஆண்பால், பெண்பால் மற்றும் பன்மை" },
+      ko: { title: "명사와 성", subtitle: "남성형, 여성형 및 복수형" },
+      zh: { title: "名词与性数", subtitle: "阳性、阴性与复数形式" }
+    });
+
+    registerSectionTranslations('verbs', {
+      en: { title: "Verb Conjugation", subtitle: "Regular (-ER, -IR, -RE) & Key Irregular Verbs" },
+      fa: { title: "صرف فعل", subtitle: "افعال باقاعده (-ER, -IR, -RE) و بی‌قاعده" },
+      gu: { title: "ક્રિયાપદ રચના", subtitle: "નિયમિત (-ER, -IR, -RE) અને અનિયમિત ક્રિયાપદો" },
+      hi: { title: "क्रिया संयुग्मन", subtitle: "नियमित (-ER, -IR, -RE) और अनियमित क्रियाएं" },
+      ta: { title: "வினைச்சொல் மாற்றம்", subtitle: "வழக்கமான (-ER, -IR, -RE) மற்றும் ஒழுங்கற்ற வினைகள்" },
+      ko: { title: "동사 활용", subtitle: "규칙 (-ER, -IR, -RE) 및 주요 불규칙 동사" },
+      zh: { title: "动词变位", subtitle: "规则 (-ER, -IR, -RE) 与核心不规则动词" }
+    });
+
+    // Register Rule 3 ('2_english') translations for Sections 36-43 across all 7 languages
+    if (typeof translations !== 'undefined') {
+      const rule3Trans = {
+        discours_indirect: {
+          en: "Real-life Quebec and workplace examples of reported speech in the past.",
+          fa: "مثال‌های واقعی و کاری از نقل قول غیرمستقیم در کبک.",
+          gu: "ક્વિબેક અને કાર્યસ્થળના વાસ્તવિક પરોક્ષ કથનના ઉદાહરણો.",
+          hi: "क्यूबेक और कार्यस्थल के वास्तविक अप्रत्यक्ष कथन उदाहरण।",
+          ta: "கியூபெக் மற்றும் பணியிடத்தில் மறைமுகக் கூற்று உதாரணங்கள்.",
+          ko: "퀘벡 일상 및 직장에서의 실전 간접화법 예문.",
+          zh: "魁北克日常生活与职场中的间接引语实战例句。"
+        },
+        connecteurs_logiques: {
+          en: "Practical B2 sentences combining concession, cause, and consequence.",
+          fa: "جملات کاربردی سطح B2 برای بیان تضاد، علت و نتیجه.",
+          gu: "વિરોધ, કારણ અને પરિણામ દર્શાવતા વ્યવહારુ B2 વાક્યો.",
+          hi: "विरोध, कारण और परिणाम को जोड़ने वाले व्यावहारिक B2 वाक्य।",
+          ta: "எதிர்ப்பு, காரணம் மற்றும் விளைவை இணைக்கும் B2 வாக்கியங்கள்.",
+          ko: "양보, 원인, 결과를 결합한 실전 B2 문장 예문.",
+          zh: "融合让步、原因与结果的 B2 实用长难句例句。"
+        },
+        voix_passive: {
+          en: "Comparing formal passive structures with everyday Quebec spoken alternatives.",
+          fa: "مقایسه ساختار مجهول رسمی با جایگزین‌های گفتاری در کبک.",
+          gu: "ઔપચારિક કર્મણિ રચના અને ક્વિબેક બોલચાલના વિકલ્પોની તુલના.",
+          hi: "औपचारिक कर्मवाच्य और क्यूबेक की बोलचाल के विकल्पों की तुलना।",
+          ta: "முறையான செயப்பாட்டு வினை மற்றும் கியூபெக் பேச்சு வழக்கு ஒப்பீடு.",
+          ko: "격식체 수동태와 퀘벡 일상 구어체 대체 표현 비교.",
+          zh: "正式被动语态与魁北克日常口语替代句型对比。"
+        },
+        subjonctif_passe: {
+          en: "Everyday B2 examples contrasting Subjonctif Passé, Subjonctif Présent, and Indicative.",
+          fa: "مثال‌های روزمره سطح B2 برای مقایسه التزامی گذشته، حال و اخباری.",
+          gu: "Subjonctif Passé, Présent અને Indicatif ની તુલના કરતા ઉદાહરણો.",
+          hi: "Subjonctif Passé, Présent और Indicatif की तुलना के उदाहरण।",
+          ta: "Subjonctif Passé, Présent மற்றும் Indicatif ஒப்பீட்டு உதாரணங்கள்.",
+          ko: "과거 접속법, 현재 접속법, 직설법을 대조하는 실전 B2 예문.",
+          zh: "对比过去虚拟式、现在虚拟式与直陈式的日常 B2 例句。"
+        },
+        pronoms_relatifs_composes: {
+          en: "Practical B2 sentences using lequel, auquel, and duquel in professional and daily contexts.",
+          fa: "جملات کاربردی با lequel، auquel و duquel در محیط کار و روزمره.",
+          gu: "વ્યાવસાયિક અને દૈનિક સંદર્ભમાં lequel, auquel અને duquel ના ઉદાહરણો.",
+          hi: "पेशेवर और दैनिक संदर्भ में lequel, auquel और duquel का प्रयोग।",
+          ta: "அலுவலக மற்றும் அன்றாட சூழலில் lequel, auquel, duquel உதாரணங்கள்.",
+          ko: "직장 및 일상에서 lequel, auquel, duquel을 활용한 실전 B2 예문.",
+          zh: "职场与日常语境中使用 lequel、auquel、duquel 的 B2 例句。"
+        },
+        doubles_pronoms: {
+          en: "Natural spoken and written sentences combining two object pronouns.",
+          fa: "جملات طبیعی گفتاری و نوشتاری با ترکیب دو ضمیر مفعولی.",
+          gu: "બે કર્મ સર્વનામોને જોડતા સ્વાભાવિક બોલચાલના વાક્યો.",
+          hi: "दो कर्म सर्वनामों को जोड़ने वाले स्वाभाविक वाक्य।",
+          ta: "இரண்டு செயப்படுபொருள் பிரதிப்பெயர்களை இணைக்கும் இயல்பான வாக்கியங்கள்.",
+          ko: "두 개의 목적격 대명사를 결합한 자연스러운 구어 및 문어 예문.",
+          zh: "自然结合两个宾语代词的口语与书面语例句。"
+        },
+        participe_present: {
+          en: "Distinguishing present participles from verbal adjectives in real sentences.",
+          fa: "تشخیص وجه وصفی حال از صفت فعلی در جملات واقعی.",
+          gu: "વાસ્તવિક વાક્યોમાં વર્તમાન કૃદંત અને વિશેષણ વચ્ચેનો તફાવત.",
+          hi: "वास्तविक वाक्यों में वर्तमान कृदंत और क्रियाविशेषण की पहचान।",
+          ta: "உண்மையான வாக்கியங்களில் வினையெச்சம் மற்றும் பெயரடை வேறுபாடு.",
+          ko: "실제 문장에서 현재분사와 동사적 형용사를 구별하는 예문.",
+          zh: "在真实语境中区分现在分词与动形容词的对比例句。"
+        },
+        argumentation_tefaq: {
+          en: "Ready-to-use B2 argumentative sentences for exams and debates.",
+          fa: "جملات آماده استدلالی سطح B2 برای آزمون‌ها و بحث‌ها.",
+          gu: "પરીક્ષા અને ચર્ચા માટે તૈયાર B2 દલીલના વાક્યો.",
+          hi: "परीक्षाओं और वाद-विवाद के लिए तैयार B2 तार्किक वाक्य।",
+          ta: "தேர்வுகள் மற்றும் விவாதங்களுக்குத் தயாரான B2 வாத வாக்கியங்கள்.",
+          ko: "시험 및 토론에 바로 쓸 수 있는 B2 논증 실전 문장.",
+          zh: "可直接用于考试与辩论的 B2 高分论证句型。"
+        }
+      };
+      for (const [secId, langMap] of Object.entries(rule3Trans)) {
+        for (const [lang, text] of Object.entries(langMap)) {
+          if (translations[lang] && translations[lang][secId]) {
+            translations[lang][secId]['2_english'] = text;
+          }
+        }
+      }
+    }
+
+    // Register Rule 4 ('3_english') translations for Sections 36-43 across all 7 languages
+    if (typeof translations !== 'undefined') {
+      const rule4Trans = {
+        discours_indirect: {
+          en: "Avoid repeating « il a dit que » by using precise reporting verbs and watching out for question transformations.",
+          fa: "پرهیز از تکرار « il a dit que » و تبدیل جملات پرسشی در نقل قول.",
+          gu: "« il a dit que » નું પુનરાવર્તન ટાળો અને પ્રશ્નાર્થ વાક્યોનું રૂપાંતર શીખો.",
+          hi: "« il a dit que » दोहराने से बचें और प्रश्नवाचक वाक्यों का रूपांतरण सीखें।",
+          ta: "« il a dit que » என்பதைத் தவிர்த்து கேள்வி மாற்றங்களைக் கவனியுங்கள்.",
+          ko: "« il a dit que » 반복을 피하고 의문문 전환 규칙을 익히세요.",
+          zh: "避免重复使用 « il a dit que »，掌握精准引述动词与疑问句转换。"
+        },
+        connecteurs_logiques: {
+          en: "Choosing the right causal connector for spoken vs. written B2 French.",
+          fa: "انتخاب حرف ربط علت مناسب برای فرانسوی گفتاری و نوشتاری B2.",
+          gu: "બોલચાલ અને લેખિત B2 ફ્રેન્ચ માટે યોગ્ય કારણવાચક સંયોજકની પસંદગી.",
+          hi: "बोलचाल और लिखित B2 फ्रेंच के लिए सही कारण संयोजक का चुनाव।",
+          ta: "பேச்சு மற்றும் எழுத்து B2 பிரெஞ்சிற்கு சரியான காரண இணைப்புச் சொல்.",
+          ko: "B2 구어체와 문어체에 맞는 원인 연결어 선택하기.",
+          zh: "在 B2 口语与书面语中准确区分使用表示原因的连接词。"
+        },
+        voix_passive: {
+          en: "Verbs taking « à » (COI) like parler à, téléphoner à, obéir à cannot become passive subjects.",
+          fa: "افعالی که با « à » می‌آیند (مثل téléphoner à) نمی‌توانند مجهول مستقیم شوند.",
+          gu: "« à » લેતા ક્રિયાપદો (જેમ કે téléphoner à) નો સીધો કર્મણિ પ્રયોગ થતો નથી.",
+          hi: "« à » लेने वाली क्रियाएं (जैसे téléphoner à) सीधे कर्मवाच्य नहीं बन सकतीं।",
+          ta: "« à » ஏற்கும் வினைச்சொற்கள் நேரடி செயப்பாட்டு வினையாக மாறாது.",
+          ko: "« à »를 취하는 동사(parler à, téléphoner à)는 직접 수동태 주어가 될 수 없습니다.",
+          zh: "带 « à » 的间接及物动词（如 téléphoner à）不能直接变为被动句主语。"
+        },
+        subjonctif_passe: {
+          en: "Key B2 conjunctions that always trigger the Subjunctive (present or past).",
+          fa: "حروف ربط مهم سطح B2 که همیشه التزامی می‌گیرند.",
+          gu: "હંમેશા Subjonctif લેતા મુખ્ય B2 સંયોજકો.",
+          hi: "प्रमुख B2 संयोजक जो हमेशा Subjonctif लेते हैं।",
+          ta: "எப்போதும் Subjonctif-ஐத் தூண்டும் முக்கிய B2 இணைப்புச் சொற்கள்.",
+          ko: "항상 접속법(현재 또는 과거)을 유발하는 핵심 B2 접속사.",
+          zh: "总是触发虚拟式（现在或过去）的核心 B2 连词。"
+        },
+        pronoms_relatifs_composes: {
+          en: "Use « dont » for simple « de », and « duquel / de laquelle » after compound prepositions.",
+          fa: "تفاوت « dont » و « duquel / de laquelle » پس از حروف اضافه مرکب.",
+          gu: "સાદા « de » માટે « dont » અને સંયુક્ત નામયોગી માટે « duquel » વાપરો.",
+          hi: "साधारण « de » के लिए « dont » और संयुक्त पूर्वसर्ग के बाद « duquel » प्रयोग करें।",
+          ta: "எளிய « de »-க்கு « dont » மற்றும் கூட்டு முன்னிடைச்சொல்லுக்குப் பின் « duquel ».",
+          ko: "단순 « de »는 « dont », 복합 전치사 뒤에는 « duquel / de laquelle »를 사용하세요.",
+          zh: "简单 « de » 用 « dont »，复合介词（près de 等）后用 « duquel / de laquelle »。"
+        },
+        doubles_pronoms: {
+          en: "In Passé Composé, the past participle agrees with the preceding COD (le, la, les), NOT with « en » or « lui/leur ».",
+          fa: "در گذشته ساده، اسم مفعول با COD (le, la, les) مطابقت می‌کند، نه با « en ».",
+          gu: "Passé Composé માં ભૂતકૃદંત « le, la, les » મુજબ બદલાય છે, « en » મુજબ નહીં.",
+          hi: "Passé Composé में भूतकृदंत « le, la, les » से सहमत होता है, « en » से नहीं।",
+          ta: "Passé Composé-இல் வினையெச்சம் « le, la, les » உடன் இணையும், « en » உடன் அல்ல.",
+          ko: "복합과거에서 과거분사는 앞선 COD(le, la, les)와 일치하며 « en »과는 일치하지 않습니다.",
+          zh: "在复合过去时中，过去分词与前置直宾（le, la, les）配合，绝不与 « en » 配合。"
+        },
+        participe_present: {
+          en: "Used in formal B2 writing to express a completed action before the main clause.",
+          fa: "کاربرد وجه وصفی گذشته در نوشتار رسمی سطح B2.",
+          gu: "મુખ્ય વાક્ય પહેલાં પૂર્ણ થયેલી ક્રિયા દર્શાવવા માટે ઔપચારિક B2 લેખનમાં વપરાય છે.",
+          hi: "मुख्य उपवाक्य से पहले पूर्ण हुई क्रिया के लिए औपचारिक B2 लेखन में प्रयुक्त।",
+          ta: "முதன்மை வாக்கியத்திற்கு முன் முடிந்த செயலைக் குறிக்க முறையான B2 எழுத்தில் பயன்படும்.",
+          ko: "주절보다 먼저 완료된 동작을 나타내는 격식 있는 B2 문어체 표현.",
+          zh: "在正式 B2 书面语中用于表示发生在主句之前的已完成动作。"
+        },
+        argumentation_tefaq: {
+          en: "4-step structure to score B2/C1 on Quebec immigration oral exams.",
+          fa: "ساختار ۴ مرحله‌ای برای کسب نمره B2/C1 در آزمون‌های شفاهی مهاجرت به کبک.",
+          gu: "ક્વિબેક ઇમિગ્રેશન મૌખિક પરીક્ષામાં B2/C1 મેળવવા માટેનું ૪-તબક્કાનું માળખું.",
+          hi: "क्यूबेक आव्रजन मौखिक परीक्षा में B2/C1 स्कोर करने के लिए 4-चरणीय संरचना।",
+          ta: "கியூபெக் குடியேற்ற வாய்மொழித் தேர்வில் B2/C1 பெற 4-படி கட்டமைப்பு.",
+          ko: "퀘벡 이민 구술 시험(TEFAQ/TCF) B2/C1 고득점을 위한 4단계 답변 구조.",
+          zh: "魁北克移民口语考试（TEFAQ/TCF）冲击 B2/C1 高分的四步答题结构。"
+        }
+      };
+      for (const [secId, langMap] of Object.entries(rule4Trans)) {
+        for (const [lang, text] of Object.entries(langMap)) {
+          if (translations[lang] && translations[lang][secId]) {
+            translations[lang][secId]['3_english'] = text;
+          }
+        }
+      }
+    }
+
+    // Register B2 Quiz UI translations across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, { b2_quiz_title: "B2 Practice Quiz", b2_score: "Score", b2_correct: "Correct!", b2_incorrect: "Answer:", b2_next_q: "Next Question ➔", b2_restart_q: "Restart Quiz ↻" });
+      Object.assign(translations['fa'].ui, { b2_quiz_title: "آزمون تمرین B2", b2_score: "امتیاز", b2_correct: "درست!", b2_incorrect: "پاسخ صحیح:", b2_next_q: "سوال بعدی ➔", b2_restart_q: "شروع مجدد ↻" });
+      Object.assign(translations['gu'].ui, { b2_quiz_title: "B2 પ્રેક્ટિસ ક્વિઝ", b2_score: "સ્કોર", b2_correct: "સાચું!", b2_incorrect: "જવાબ:", b2_next_q: "આગળનો પ્રશ્ન ➔", b2_restart_q: "ફરી શરૂ કરો ↻" });
+      Object.assign(translations['hi'].ui, { b2_quiz_title: "B2 अभ्यास क्विज़", b2_score: "स्कोर", b2_correct: "सही!", b2_incorrect: "सही उत्तर:", b2_next_q: "अगला प्रश्न ➔", b2_restart_q: "पुनः आरंभ करें ↻" });
+      Object.assign(translations['ta'].ui, { b2_quiz_title: "B2 பயிற்சி வினாடி வினா", b2_score: "மதிப்பெண்", b2_correct: "சரி!", b2_incorrect: "பதில்:", b2_next_q: "அடுத்த கேள்வி ➔", b2_restart_q: "மீண்டும் தொடங்கு ↻" });
+      Object.assign(translations['ko'].ui, { b2_quiz_title: "B2 실전 퀴즈", b2_score: "점수", b2_correct: "정답!", b2_incorrect: "정답:", b2_next_q: "다음 문제 ➔", b2_restart_q: "다시 시작 ↻" });
+      Object.assign(translations['zh'].ui, { b2_quiz_title: "B2 实战测验", b2_score: "得分", b2_correct: "正确！", b2_incorrect: "正确答案：", b2_next_q: "下一题 ➔", b2_restart_q: "重新开始 ↻" });
+    }
