@@ -4457,3 +4457,110 @@
       Object.assign(translations['ko'].ui, { b2_quiz_title: "B2 실전 퀴즈", b2_score: "점수", b2_correct: "정답!", b2_incorrect: "정답:", b2_next_q: "다음 문제 ➔", b2_restart_q: "다시 시작 ↻" });
       Object.assign(translations['zh'].ui, { b2_quiz_title: "B2 实战测验", b2_score: "得分", b2_correct: "正确！", b2_incorrect: "正确答案：", b2_next_q: "下一题 ➔", b2_restart_q: "重新开始 ↻" });
     }
+
+    // Register Section 44 (futur_anterieur) translations across all 7 languages
+    registerSectionTranslations('futur_anterieur', {
+      en: {
+        title: "Future Perfect & Variations (B2)",
+        subtitle: "Futur Antérieur, Supposition in the Past & B2 Future Nuances",
+        '0_english': "Combine the simple future of avoir or être with the past participle.",
+        '1_english': "Used for an action completed before another future action, or a likely guess about the past.",
+        '2_english': "B2 nuances: polite commands with Futur Simple, and future in the past.",
+        '3_english': "Everyday Quebec and workplace sentences using Futur Antérieur and B2 future variations."
+      },
+      fa: {
+        title: "آینده مقدم و کاربردهای پیشرفته (B2)",
+        subtitle: "Futur Antérieur، حدس درباره گذشته و ظرایف آینده",
+        '0_english': "ترکیب آینده ساده avoir یا être با اسم مفعول.",
+        '1_english': "بیان عملی که پیش از عمل آینده دیگری کامل می‌شود یا حدس و گمان درباره گذشته.",
+        '2_english': "کاربردهای سطح B2: دستور مودبانه با آینده ساده و آینده در گذشته.",
+        '3_english': "مثال‌های روزمره و کاری در کبک با آینده مقدم."
+      },
+      gu: {
+        title: "પૂર્ણ ભવિષ્યકાળ અને વિવિધતા (B2)",
+        subtitle: "Futur Antérieur અને ભૂતકાળનું અનુમાન",
+        '0_english': "avoir અથવા être ના ભવિષ્યકાળ સાથે ભૂતકૃદંતનો ઉપયોગ.",
+        '1_english': "ભવિષ્યની બીજી ક્રિયા પહેલાં પૂર્ણ થતી ક્રિયા અથવા ભૂતકાળનું અનુમાન.",
+        '2_english': "B2 સ્તરના નમ્ર આદેશ અને ભૂતકાળમાં ભવિષ્યની રચના.",
+        '3_english': "ક્વિબેકના રોજિંદા અને કાર્યસ્થળના ઉદાહરણો."
+      },
+      hi: {
+        title: "पूर्ण भविष्यकाल और विविधताएं (B2)",
+        subtitle: "Futur Antérieur और भूतकाल का अनुमान",
+        '0_english': "avoir या être के भविष्यकाल के साथ भूतकृदंत का प्रयोग।",
+        '1_english': "भविष्य की दूसरी क्रिया से पहले पूर्ण होने वाली क्रिया या भूतकाल का अनुमान।",
+        '2_english': "B2 स्तर के विनम्र आदेश और भूतकाल में भविष्य की संरचना।",
+        '3_english': "क्यूबेक के दैनिक और कार्यस्थल के उदाहरण।"
+      },
+      ta: {
+        title: "முற்று எதிர்காலம் மற்றும் மாறுபாடுகள் (B2)",
+        subtitle: "Futur Antérieur & கடந்தகால ஊகம்",
+        '0_english': "avoir அல்லது être-இன் எதிர்காலத்துடன் வினையெச்சம் இணைத்தல்.",
+        '1_english': "மற்றொரு எதிர்கால செயலுக்கு முன் முடியும் செயல் அல்லது கடந்தகால ஊகம்.",
+        '2_english': "B2 நிலை மரியாதையான கட்டளைகள் மற்றும் கடந்தகாலத்தில் எதிர்காலம்.",
+        '3_english': "கியூபெக் அன்றாட மற்றும் பணியிட உதாரணங்கள்."
+      },
+      ko: {
+        title: "전미래 및 고급 변형 (B2)",
+        subtitle: "Futur Antérieur, 과거에 대한 추측 및 B2 미래 뉘앙스",
+        '0_english': "avoir 또는 être의 단순미래형에 과거분사를 결합합니다.",
+        '1_english': "다른 미래 행동보다 먼저 완료되는 행동 또는 과거에 대한 추측을 나타냅니다.",
+        '2_english': "B2 뉘앙스: 단순미래를 이용한 공손한 요청 및 과거 속의 미래.",
+        '3_english': "퀘벡 일상 및 직장에서의 전미래 실전 예문."
+      },
+      zh: {
+        title: "先将来时与高阶变体 (B2)",
+        subtitle: "Futur Antérieur、过去推测与 B2 将来时态辨析",
+        '0_english': "由 avoir 或 être 的简单将来时加过去分词构成。",
+        '1_english': "表示在另一将来动作之前完成的动作，或对过去情况的推测。",
+        '2_english': "B2 进阶用法：简单将来时表礼貌请求，以及过去将来时。",
+        '3_english': "魁北克日常生活与职场中的先将来时实战例句。"
+      }
+    });
+
+    // Register Rule 5 ('4_english') for futur_anterieur across all 7 languages
+    if (typeof translations !== 'undefined') {
+      const f5 = {
+        en: "Key Quebec curriculum (Alloprof) rules: temporal conjunctions, pronominal verbs with être, and past participle agreement.",
+        fa: "قوانین کلیدی برنامه درسی کبک (Alloprof): حروف ربط زمانی، افعال ضمیری با être و مطابقت اسم مفعول.",
+        gu: "ક્વિબેક અભ્યાસક્રમ (Alloprof) ના મુખ્ય નિયમો: સમયના સંયોજકો અને ભૂતકૃદંતનો નિયમ.",
+        hi: "क्यूबेक पाठ्यक्रम (Alloprof) के मुख्य नियम: समय संयोजक और भूतकृदंत सहमति।",
+        ta: "கியூபெக் பாடத்திட்ட (Alloprof) முக்கிய விதிகள்: கால இணைப்புச் சொற்கள் மற்றும் வினையெச்ச இசைவு.",
+        ko: "퀘벡 교육과정(Alloprof) 핵심 규칙: 시간 접속사, être 대명동사 및 과거분사 일치.",
+        zh: "魁北克课程标准 (Alloprof) 核心规则：时间连词、être 代词式动词及过去分词配合。"
+      };
+      for (const [lang, text] of Object.entries(f5)) {
+        if (translations[lang] && translations[lang].futur_anterieur) {
+          translations[lang].futur_anterieur['4_english'] = text;
+        }
+      }
+    }
+
+    // Register Rule 3 ('2_english') for temps_avances_hypotheses (Alloprof Conditionnel Passé) across all 7 languages
+    if (typeof translations !== 'undefined') {
+      const t3 = {
+        en: "Quebec curriculum (Alloprof) guide to Past Conditional values, pronominal verbs with être, and past participle agreement.",
+        fa: "راهنمای برنامه درسی کبک (Alloprof) برای شرطی گذشته، افعال ضمیری و مطابقت اسم مفعول.",
+        gu: "ક્વિબેક અભ્યાસક્રમ (Alloprof) મુજબ Conditionnel Passé ના નિયમો અને ઉપયોગો.",
+        hi: "क्यूबेक पाठ्यक्रम (Alloprof) के अनुसार Conditionnel Passé के नियम और प्रयोग।",
+        ta: "கியூபெக் பாடத்திட்ட (Alloprof) Conditionnel Passé விதிகள் மற்றும் பயன்பாடுகள்.",
+        ko: "퀘벡 교육과정(Alloprof) 과거 조건법 용법, 대명동사 및 과거분사 일치 가이드.",
+        zh: "魁北克课程标准 (Alloprof) 过去条件式用法、代词式动词与过去分词配合指南。"
+      };
+      for (const [lang, text] of Object.entries(t3)) {
+        if (translations[lang] && translations[lang].temps_avances_hypotheses) {
+          translations[lang].temps_avances_hypotheses['2_english'] = text;
+        }
+      }
+    }
+
+    // Register Visual Concept Diagram label across all 7 languages
+    if (typeof translations !== 'undefined') {
+      Object.assign(translations['en'].ui, { b2_visual_diagram: "Visual Concept Diagram" });
+      Object.assign(translations['fa'].ui, { b2_visual_diagram: "نمودار بصری مفهوم" });
+      Object.assign(translations['gu'].ui, { b2_visual_diagram: "દ્રશ્ય ખ્યાલ આકૃતિ" });
+      Object.assign(translations['hi'].ui, { b2_visual_diagram: "दृश्य अवधारणा आरेख" });
+      Object.assign(translations['ta'].ui, { b2_visual_diagram: "காட்சி கருத்து வரைபடம்" });
+      Object.assign(translations['ko'].ui, { b2_visual_diagram: "시각적 개념 다이어그램" });
+      Object.assign(translations['zh'].ui, { b2_visual_diagram: "可视化概念图解" });
+    }

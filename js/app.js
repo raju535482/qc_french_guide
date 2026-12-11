@@ -4,7 +4,7 @@ const sections = window.sectionsData || [];
 // ── Theme & Style toggles ──────────────────────────────
     let _currentTheme = 'dark';
     const VALID_STYLES = [
-      'neo-brutalist', 'default', 'minimalist', 'glassmorphism', 'claymorphism', 'cyberpunk',
+      'clean-violet', 'neo-brutalist', 'default', 'minimalist', 'glassmorphism', 'claymorphism', 'cyberpunk',
       'nordic-frost', 'terracotta', 'emerald-forest', 'royal-lavender',
       'sakura-blossom', 'midnight-ocean', 'golden-amber', 'slate-graphite',
       'default',
@@ -28,7 +28,7 @@ const sections = window.sectionsData || [];
         if (VALID_STYLES.includes(savedStyle)) {
           _currentStyle = savedStyle;
         } else {
-          _currentStyle = 'neo-brutalist';
+          _currentStyle = 'clean-violet';
         }
       } catch (e) { }
       document.documentElement.setAttribute('data-theme', _currentTheme);
@@ -5700,6 +5700,12 @@ const sections = window.sectionsData || [];
         { q: "________, le télétravail est pratique, mais il peut isoler.", opts: ["Certes", "Car", "Malgré", "Donc"], ans: "Certes", exp: "« Certes..., mais... » permet de concéder puis nuancer." },
         { q: "Il ________ pas moins que cette mesure est efficace.", opts: ["n'en reste", "y reste", "en fait", "n'y a"], ans: "n'en reste", exp: "« Il n'en reste pas moins que... » = The fact remains that..." },
         { q: "________, il s'agit de trouver un juste équilibre.", opts: ["En somme", "Bien que", "Puisque", "Alors que"], ans: "En somme", exp: "« En somme » / « En définitive » sert à conclure." }
+      ],
+      futur_anterieur: [
+        { q: "Dès que j'________ mon rapport, je te l'enverrai.", opts: ["aurai fini", "ai fini", "finis", "aurais fini"], ans: "aurai fini", exp: "Après « dès que » pour une action future antérieure ➔ Futur antérieur (aurai fini)." },
+        { q: "Elle n'est pas encore arrivée ; elle ________ son train.", opts: ["aura manqué", "a manqué", "manquera", "avait manqué"], ans: "aura manqué", exp: "Le futur antérieur exprime une supposition probable dans le passé." },
+        { q: "D'ici juin prochain, elles ________ à Montréal.", opts: ["seront arrivées", "auront arrivé", "sont arrivées", "seraient arrivées"], ans: "seront arrivées", exp: "« Arriver » utilise être + accord avec « elles » ➔ seront arrivées." },
+        { q: "J'________ sortir quand il a commencé à pleuvoir.", opts: ["allais", "vais", "irai", "suis allé"], ans: "allais", exp: "Futur proche dans le passé : aller à l'imparfait (allais) + infinitif." }
       ]
     };
     const _b2QuizState = {};
@@ -5742,6 +5748,75 @@ const sections = window.sectionsData || [];
       const container = document.getElementById('b2-quiz-box');
       if (container) container.outerHTML = renderB2Quiz(sid);
     };
+    function renderB2VisualDiagram(sid, accentColor) {
+      const a = accentColor || '#7C3AED';
+      const diagrams = {
+        temps_avances_hypotheses: `<svg viewBox="0 0 640 120" style="width:100%;height:auto;display:block;">
+          <line x1="40" y1="60" x2="600" y2="60" stroke="${a}" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="95" cy="60" r="10" fill="${a}"/><text x="95" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Plus-que-parfait</text><text x="95" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">j'avais fini (1er)</text>
+          <circle cx="290" cy="60" r="10" fill="#0EA5E9"/><text x="290" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Passé Composé</text><text x="290" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">il est arrivé (2e)</text>
+          <circle cx="510" cy="60" r="10" fill="#EF4444"/><text x="510" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Conditionnel Passé</text><text x="510" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">j'aurais dû (Regret)</text>
+        </svg>`,
+        discours_indirect: `<svg viewBox="0 0 640 120" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="20" width="175" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="107" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Présent ➔ Imparfait</text>
+          <rect x="230" y="20" width="185" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="322" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">P. Composé ➔ P.-q.-parfait</text>
+          <rect x="445" y="20" width="175" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="532" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Futur ➔ Cond. Présent</text>
+          <text x="320" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-secondary)">Verbe introducteur au passé (Il a dit que...) = Décalage d'un temps en arrière</text>
+        </svg>`,
+        connecteurs_logiques: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #7C3AED 14%, var(--surface-1))" stroke="#7C3AED" stroke-width="1.5"/><text x="85" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#7C3AED">Concession</text><text x="85" y="68" text-anchor="middle" font-size="11" fill="currentColor">Bien que + Subj.</text>
+          <rect x="170" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9" stroke-width="1.5"/><text x="240" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0EA5E9">Opposition</text><text x="240" y="68" text-anchor="middle" font-size="11" fill="currentColor">Malgré + Nom</text>
+          <rect x="325" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981" stroke-width="1.5"/><text x="395" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">Cause</text><text x="395" y="68" text-anchor="middle" font-size="11" fill="currentColor">Puisque / Grâce à</text>
+          <rect x="480" y="25" width="145" height="58" rx="8" fill="color-mix(in srgb, #F59E0B 14%, var(--surface-1))" stroke="#F59E0B" stroke-width="1.5"/><text x="552" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">But</text><text x="552" y="68" text-anchor="middle" font-size="11" fill="currentColor">Afin que + Subj.</text>
+        </svg>`,
+        voix_passive: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="15" width="180" height="34" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}"/><text x="110" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Actif: La ville déneige la rue</text>
+          <path d="M210 32 L255 32" stroke="${a}" stroke-width="2.5" marker-end="url(#arrow)"/><text x="232" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="${a}">➔</text>
+          <rect x="265" y="15" width="355" height="34" rx="8" fill="color-mix(in srgb, #10B981 15%, var(--surface-1))" stroke="#10B981"/><text x="442" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Passif: La rue est déneigée par la ville</text>
+          <text x="320" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-secondary)">Oral naturel : « On m'a dit » / « Je me suis fait dire » (au lieu du passif lourd)</text>
+        </svg>`,
+        subjonctif_passe: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="30" y="20" width="260" height="65" rx="10" fill="color-mix(in srgb, #10B981 12%, var(--surface-1))" stroke="#10B981" stroke-width="1.5"/><text x="160" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#10B981">INDICATIF (Certitude)</text><text x="160" y="68" text-anchor="middle" font-size="11" fill="currentColor">Je pense / J'espère qu'il vient</text>
+          <rect x="350" y="20" width="260" height="65" rx="10" fill="color-mix(in srgb, #7C3AED 12%, var(--surface-1))" stroke="#7C3AED" stroke-width="1.5"/><text x="480" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#7C3AED">SUBJONCTIF (Doute / Regret)</text><text x="480" y="68" text-anchor="middle" font-size="11" fill="currentColor">Je doute qu'il soit venu (Passé)</text>
+        </svg>`,
+        pronoms_relatifs_composes: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="22" width="185" height="54" rx="8" fill="color-mix(in srgb, #2563EB 14%, var(--surface-1))" stroke="#2563EB"/><text x="112" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#2563EB">à + lequel ➔ auquel</text><text x="112" y="64" text-anchor="middle" font-size="11" fill="currentColor">Le projet auquel je pense</text>
+          <rect x="225" y="22" width="185" height="54" rx="8" fill="color-mix(in srgb, #8B5CF6 14%, var(--surface-1))" stroke="#8B5CF6"/><text x="317" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#8B5CF6">de + lequel ➔ duquel</text><text x="317" y="64" text-anchor="middle" font-size="11" fill="currentColor">Le parc près duquel j'habite</text>
+          <rect x="430" y="22" width="190" height="54" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981"/><text x="525" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">sur / avec + laquelle</text><text x="525" y="64" text-anchor="middle" font-size="11" fill="currentColor">La chaise sur laquelle...</text>
+        </svg>`,
+        doubles_pronoms: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="26" width="120" height="44" rx="8" fill="color-mix(in srgb, #3B82F6 15%, var(--surface-1))" stroke="#3B82F6"/><text x="75" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">1. me/te/nous/vous</text>
+          <rect x="150" y="26" width="105" height="44" rx="8" fill="color-mix(in srgb, #10B981 15%, var(--surface-1))" stroke="#10B981"/><text x="202" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">2. le/la/les</text>
+          <rect x="270" y="26" width="95" height="44" rx="8" fill="color-mix(in srgb, #8B5CF6 15%, var(--surface-1))" stroke="#8B5CF6"/><text x="317" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">3. lui/leur</text>
+          <rect x="380" y="26" width="75" height="44" rx="8" fill="color-mix(in srgb, #F59E0B 15%, var(--surface-1))" stroke="#F59E0B"/><text x="417" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">4. y / en</text>
+          <rect x="475" y="26" width="145" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border)"/><text x="547" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">➔ VERBE</text>
+        </svg>`,
+        participe_present: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="25" y="18" width="275" height="62" rx="10" fill="color-mix(in srgb, #D97706 14%, var(--surface-1))" stroke="#D97706"/><text x="162" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">Participe Présent (Action)</text><text x="162" y="64" text-anchor="middle" font-size="11" fill="currentColor">Invariable : parlant, fatiguant</text>
+          <rect x="340" y="18" width="275" height="62" rx="10" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9"/><text x="477" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0EA5E9">Adjectif Verbal (Qualité)</text><text x="477" y="64" text-anchor="middle" font-size="11" fill="currentColor">S'accorde : fatigant / fatigante</text>
+        </svg>`,
+        argumentation_tefaq: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #E11D48 14%, var(--surface-1))" stroke="#E11D48"/><text x="82" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">1. Accroche</text>
+          <rect x="170" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9"/><text x="237" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">2. Thèse (Pour)</text>
+          <rect x="325" y="25" width="145" height="48" rx="8" fill="color-mix(in srgb, #F59E0B 14%, var(--surface-1))" stroke="#F59E0B"/><text x="397" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3. Nuance (Certes...)</text>
+          <rect x="490" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981"/><text x="557" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">4. Conclusion</text>
+        </svg>`,
+        futur_anterieur: `<svg viewBox="0 0 640 115" style="width:100%;height:auto;display:block;">
+          <line x1="40" y1="58" x2="600" y2="58" stroke="#0284C7" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="90" cy="58" r="9" fill="#64748B"/><text x="90" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Présent</text><text x="90" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">Maintenant</text>
+          <circle cx="310" cy="58" r="10" fill="#0284C7"/><text x="310" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0284C7">1. Futur Antérieur</text><text x="310" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">Dès que j'aurai fini</text>
+          <circle cx="530" cy="58" r="10" fill="#10B981"/><text x="530" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">2. Futur Simple</text><text x="530" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">je partirai</text>
+        </svg>`
+      };
+      if (!diagrams[sid]) return '';
+      return `<div class="rule-card" style="padding:1rem 1.25rem;border:1.5px solid var(--border);border-radius:14px;background:var(--surface-1);margin-bottom:1rem;box-sizing:border-box;">
+        <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:${a};margin-bottom:0.5rem;display:flex;align-items:center;gap:0.35rem;">
+          <span class="ms ms-sm">schema</span> ${t('b2_visual_diagram') || 'Visual Concept Diagram'}
+        </div>
+        ${diagrams[sid]}
+      </div>`;
+    }
+
     function renderB2Quiz(sid, accentColor) {
       const qs = B2_QUIZZES[sid];
       if (!qs) return '';
@@ -5816,7 +5891,7 @@ const sections = window.sectionsData || [];
                 </p>
               </div>`
             : '';
-          area.innerHTML = diffBarHtml + patternsHubHtml + blocksToRender.map((b, i) => renderBlock(b, i)).join('') + renderB2Quiz(s.id, s.color) + hardChallengeHtml + renderModuleCheckpoint(s);
+          area.innerHTML = diffBarHtml + renderB2VisualDiagram(s.id, s.color) + patternsHubHtml + blocksToRender.map((b, i) => renderBlock(b, i)).join('') + renderB2Quiz(s.id, s.color) + hardChallengeHtml + renderModuleCheckpoint(s);
           initWidgets(s.id);
           initModuleCheckpoint(s);
 
@@ -5913,6 +5988,12 @@ const sections = window.sectionsData || [];
         { q: "________, le télétravail est pratique, mais il peut isoler.", opts: ["Certes", "Car", "Malgré", "Donc"], ans: "Certes", exp: "« Certes..., mais... » permet de concéder puis nuancer." },
         { q: "Il ________ pas moins que cette mesure est efficace.", opts: ["n'en reste", "y reste", "en fait", "n'y a"], ans: "n'en reste", exp: "« Il n'en reste pas moins que... » = The fact remains that..." },
         { q: "________, il s'agit de trouver un juste équilibre.", opts: ["En somme", "Bien que", "Puisque", "Alors que"], ans: "En somme", exp: "« En somme » / « En définitive » sert à conclure." }
+      ],
+      futur_anterieur: [
+        { q: "Dès que j'________ mon rapport, je te l'enverrai.", opts: ["aurai fini", "ai fini", "finis", "aurais fini"], ans: "aurai fini", exp: "Après « dès que » pour une action future antérieure ➔ Futur antérieur (aurai fini)." },
+        { q: "Elle n'est pas encore arrivée ; elle ________ son train.", opts: ["aura manqué", "a manqué", "manquera", "avait manqué"], ans: "aura manqué", exp: "Le futur antérieur exprime une supposition probable dans le passé." },
+        { q: "D'ici juin prochain, elles ________ à Montréal.", opts: ["seront arrivées", "auront arrivé", "sont arrivées", "seraient arrivées"], ans: "seront arrivées", exp: "« Arriver » utilise être + accord avec « elles » ➔ seront arrivées." },
+        { q: "J'________ sortir quand il a commencé à pleuvoir.", opts: ["allais", "vais", "irai", "suis allé"], ans: "allais", exp: "Futur proche dans le passé : aller à l'imparfait (allais) + infinitif." }
       ]
     };
     const _b2QuizState = {};
@@ -5955,6 +6036,75 @@ const sections = window.sectionsData || [];
       const container = document.getElementById('b2-quiz-box');
       if (container) container.outerHTML = renderB2Quiz(sid);
     };
+    function renderB2VisualDiagram(sid, accentColor) {
+      const a = accentColor || '#7C3AED';
+      const diagrams = {
+        temps_avances_hypotheses: `<svg viewBox="0 0 640 120" style="width:100%;height:auto;display:block;">
+          <line x1="40" y1="60" x2="600" y2="60" stroke="${a}" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="95" cy="60" r="10" fill="${a}"/><text x="95" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Plus-que-parfait</text><text x="95" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">j'avais fini (1er)</text>
+          <circle cx="290" cy="60" r="10" fill="#0EA5E9"/><text x="290" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Passé Composé</text><text x="290" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">il est arrivé (2e)</text>
+          <circle cx="510" cy="60" r="10" fill="#EF4444"/><text x="510" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Conditionnel Passé</text><text x="510" y="92" text-anchor="middle" font-size="11" fill="var(--text-secondary)">j'aurais dû (Regret)</text>
+        </svg>`,
+        discours_indirect: `<svg viewBox="0 0 640 120" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="20" width="175" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="107" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Présent ➔ Imparfait</text>
+          <rect x="230" y="20" width="185" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="322" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">P. Composé ➔ P.-q.-parfait</text>
+          <rect x="445" y="20" width="175" height="36" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}" stroke-width="1.5"/><text x="532" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Futur ➔ Cond. Présent</text>
+          <text x="320" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-secondary)">Verbe introducteur au passé (Il a dit que...) = Décalage d'un temps en arrière</text>
+        </svg>`,
+        connecteurs_logiques: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #7C3AED 14%, var(--surface-1))" stroke="#7C3AED" stroke-width="1.5"/><text x="85" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#7C3AED">Concession</text><text x="85" y="68" text-anchor="middle" font-size="11" fill="currentColor">Bien que + Subj.</text>
+          <rect x="170" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9" stroke-width="1.5"/><text x="240" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0EA5E9">Opposition</text><text x="240" y="68" text-anchor="middle" font-size="11" fill="currentColor">Malgré + Nom</text>
+          <rect x="325" y="25" width="140" height="58" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981" stroke-width="1.5"/><text x="395" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">Cause</text><text x="395" y="68" text-anchor="middle" font-size="11" fill="currentColor">Puisque / Grâce à</text>
+          <rect x="480" y="25" width="145" height="58" rx="8" fill="color-mix(in srgb, #F59E0B 14%, var(--surface-1))" stroke="#F59E0B" stroke-width="1.5"/><text x="552" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">But</text><text x="552" y="68" text-anchor="middle" font-size="11" fill="currentColor">Afin que + Subj.</text>
+        </svg>`,
+        voix_passive: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="15" width="180" height="34" rx="8" fill="color-mix(in srgb, ${a} 15%, var(--surface-1))" stroke="${a}"/><text x="110" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Actif: La ville déneige la rue</text>
+          <path d="M210 32 L255 32" stroke="${a}" stroke-width="2.5" marker-end="url(#arrow)"/><text x="232" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="${a}">➔</text>
+          <rect x="265" y="15" width="355" height="34" rx="8" fill="color-mix(in srgb, #10B981 15%, var(--surface-1))" stroke="#10B981"/><text x="442" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Passif: La rue est déneigée par la ville</text>
+          <text x="320" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-secondary)">Oral naturel : « On m'a dit » / « Je me suis fait dire » (au lieu du passif lourd)</text>
+        </svg>`,
+        subjonctif_passe: `<svg viewBox="0 0 640 110" style="width:100%;height:auto;display:block;">
+          <rect x="30" y="20" width="260" height="65" rx="10" fill="color-mix(in srgb, #10B981 12%, var(--surface-1))" stroke="#10B981" stroke-width="1.5"/><text x="160" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#10B981">INDICATIF (Certitude)</text><text x="160" y="68" text-anchor="middle" font-size="11" fill="currentColor">Je pense / J'espère qu'il vient</text>
+          <rect x="350" y="20" width="260" height="65" rx="10" fill="color-mix(in srgb, #7C3AED 12%, var(--surface-1))" stroke="#7C3AED" stroke-width="1.5"/><text x="480" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#7C3AED">SUBJONCTIF (Doute / Regret)</text><text x="480" y="68" text-anchor="middle" font-size="11" fill="currentColor">Je doute qu'il soit venu (Passé)</text>
+        </svg>`,
+        pronoms_relatifs_composes: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="20" y="22" width="185" height="54" rx="8" fill="color-mix(in srgb, #2563EB 14%, var(--surface-1))" stroke="#2563EB"/><text x="112" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#2563EB">à + lequel ➔ auquel</text><text x="112" y="64" text-anchor="middle" font-size="11" fill="currentColor">Le projet auquel je pense</text>
+          <rect x="225" y="22" width="185" height="54" rx="8" fill="color-mix(in srgb, #8B5CF6 14%, var(--surface-1))" stroke="#8B5CF6"/><text x="317" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#8B5CF6">de + lequel ➔ duquel</text><text x="317" y="64" text-anchor="middle" font-size="11" fill="currentColor">Le parc près duquel j'habite</text>
+          <rect x="430" y="22" width="190" height="54" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981"/><text x="525" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">sur / avec + laquelle</text><text x="525" y="64" text-anchor="middle" font-size="11" fill="currentColor">La chaise sur laquelle...</text>
+        </svg>`,
+        doubles_pronoms: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="26" width="120" height="44" rx="8" fill="color-mix(in srgb, #3B82F6 15%, var(--surface-1))" stroke="#3B82F6"/><text x="75" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">1. me/te/nous/vous</text>
+          <rect x="150" y="26" width="105" height="44" rx="8" fill="color-mix(in srgb, #10B981 15%, var(--surface-1))" stroke="#10B981"/><text x="202" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">2. le/la/les</text>
+          <rect x="270" y="26" width="95" height="44" rx="8" fill="color-mix(in srgb, #8B5CF6 15%, var(--surface-1))" stroke="#8B5CF6"/><text x="317" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">3. lui/leur</text>
+          <rect x="380" y="26" width="75" height="44" rx="8" fill="color-mix(in srgb, #F59E0B 15%, var(--surface-1))" stroke="#F59E0B"/><text x="417" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">4. y / en</text>
+          <rect x="475" y="26" width="145" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border)"/><text x="547" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">➔ VERBE</text>
+        </svg>`,
+        participe_present: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="25" y="18" width="275" height="62" rx="10" fill="color-mix(in srgb, #D97706 14%, var(--surface-1))" stroke="#D97706"/><text x="162" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">Participe Présent (Action)</text><text x="162" y="64" text-anchor="middle" font-size="11" fill="currentColor">Invariable : parlant, fatiguant</text>
+          <rect x="340" y="18" width="275" height="62" rx="10" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9"/><text x="477" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0EA5E9">Adjectif Verbal (Qualité)</text><text x="477" y="64" text-anchor="middle" font-size="11" fill="currentColor">S'accorde : fatigant / fatigante</text>
+        </svg>`,
+        argumentation_tefaq: `<svg viewBox="0 0 640 100" style="width:100%;height:auto;display:block;">
+          <rect x="15" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #E11D48 14%, var(--surface-1))" stroke="#E11D48"/><text x="82" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">1. Accroche</text>
+          <rect x="170" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #0EA5E9 14%, var(--surface-1))" stroke="#0EA5E9"/><text x="237" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">2. Thèse (Pour)</text>
+          <rect x="325" y="25" width="145" height="48" rx="8" fill="color-mix(in srgb, #F59E0B 14%, var(--surface-1))" stroke="#F59E0B"/><text x="397" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3. Nuance (Certes...)</text>
+          <rect x="490" y="25" width="135" height="48" rx="8" fill="color-mix(in srgb, #10B981 14%, var(--surface-1))" stroke="#10B981"/><text x="557" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">4. Conclusion</text>
+        </svg>`,
+        futur_anterieur: `<svg viewBox="0 0 640 115" style="width:100%;height:auto;display:block;">
+          <line x1="40" y1="58" x2="600" y2="58" stroke="#0284C7" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="90" cy="58" r="9" fill="#64748B"/><text x="90" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Présent</text><text x="90" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">Maintenant</text>
+          <circle cx="310" cy="58" r="10" fill="#0284C7"/><text x="310" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0284C7">1. Futur Antérieur</text><text x="310" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">Dès que j'aurai fini</text>
+          <circle cx="530" cy="58" r="10" fill="#10B981"/><text x="530" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#10B981">2. Futur Simple</text><text x="530" y="88" text-anchor="middle" font-size="11" fill="var(--text-secondary)">je partirai</text>
+        </svg>`
+      };
+      if (!diagrams[sid]) return '';
+      return `<div class="rule-card" style="padding:1rem 1.25rem;border:1.5px solid var(--border);border-radius:14px;background:var(--surface-1);margin-bottom:1rem;box-sizing:border-box;">
+        <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:${a};margin-bottom:0.5rem;display:flex;align-items:center;gap:0.35rem;">
+          <span class="ms ms-sm">schema</span> ${t('b2_visual_diagram') || 'Visual Concept Diagram'}
+        </div>
+        ${diagrams[sid]}
+      </div>`;
+    }
+
     function renderB2Quiz(sid, accentColor) {
       const qs = B2_QUIZZES[sid];
       if (!qs) return '';

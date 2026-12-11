@@ -262,6 +262,20 @@ window.sectionsData.push({
         ]
       },
       "tip": "⚠️ Règle d'or absolue : « Les « si » n'aiment pas les « -rais » ! » Ne mettez JAMAIS le conditionnel directement après « si » (*Si j'aurais su ➔ INTERDIT ; dites : Si j'avais su)."
+    },
+    {
+      "rule": "3. Précisions Alloprof : Le Conditionnel Passé (Valeurs, Pronominaux & Accords)",
+      "english": "Quebec curriculum (Alloprof) guide to Past Conditional values, pronominal verbs with être, and past participle agreement.",
+      "table": {
+        "headers": ["Valeur / Règle (Alloprof)", "Explication", "Exemple"],
+        "rows": [
+          ["Fait non confirmé (Journalistique)", "Information incertaine ou rapportée sans certitude", "L'entente aurait été signée hier soir à Québec."],
+          ["Regret / Reproche / Souhait passé", "Action souhaitée ou conseillée qui ne s'est pas produite", "Tu aurais dû vérifier la météo avant de partir."],
+          ["Verbes pronominaux", "Toujours conjugués avec l'auxiliaire ÊTRE au conditionnel présent", "Elle se serait trompée d'adresse."],
+          ["Accord du participe passé", "Accord avec le sujet (être) ou le COD antéposé (avoir)", "Les films que nous aurions aimés voir."]
+        ]
+      },
+      "tip": "📚 Référence Alloprof (Québec) : Le conditionnel passé se forme avec l'auxiliaire avoir ou être au conditionnel présent + participe passé."
     }
   ]
 });
